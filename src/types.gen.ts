@@ -11664,6 +11664,19 @@ export type PostAstrologySynastryResponses = {
      */
     200: {
         /**
+         * A pair-specific synastry reading in second person, drawn from both birth charts, their inter-aspects and reciprocal house overlays.
+         */
+        interpretation: {
+            /**
+             * The strongest personal contact and its counterweight of ease or friction, addressed to person 1 as you and person 2 as they.
+             */
+            summary: string;
+            /**
+             * A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond.
+             */
+            detailed: string;
+        };
+        /**
          * Person 1 chart highlights: Ascendant, Sun sign, Moon sign, and plotting positions.
          */
         person1: {
@@ -11878,7 +11891,7 @@ export type PostAstrologySynastryResponses = {
              */
             interpretation: string;
             /**
-             * Aspect meaning with relationship-specific context for this planet pair.
+             * The second-person reading of this contact, with reference name and nature, themes and relationship guidance.
              */
             meaning?: {
                 /**
@@ -11886,28 +11899,28 @@ export type PostAstrologySynastryResponses = {
                  */
                 name: string;
                 /**
-                 * Aspect meaning in short and long form.
+                 * The pair-specific reading of this contact in short and long form, addressed to person 1.
                  */
                 description: {
                     /**
-                     * Brief aspect description.
+                     * The inter-chart contact and what it means for this planet pair, addressed to person 1.
                      */
                     short: string;
                     /**
-                     * Detailed aspect description.
+                     * A second reading of this planet pair and how the contact shapes your relationship.
                      */
                     long: string;
                 };
                 /**
-                 * Keywords associated with this aspect type.
+                 * Themes of this contact drawn from both planets and the aspect.
                  */
                 keywords: Array<string>;
                 /**
-                 * How this aspect type is characterised in its reference card, in the requested language, exactly like the name, description and keywords beside it. Branch on the aspect-level interpretation field instead, which is always English.
+                 * How this aspect type is characterised in its reference card, in the requested language. Branch on the aspect-level interpretation field instead, which is always English.
                  */
                 nature: string;
                 /**
-                 * How this specific planetary pair aspect manifests in relationships.
+                 * A pair-specific way to keep this contact alive or meet its friction. Contacts between Uranus, Neptune and Pluto describe the shared generational backdrop.
                  */
                 relationshipContext: string;
             };
@@ -11940,19 +11953,19 @@ export type PostAstrologySynastryResponses = {
             };
         };
         /**
-         * Relationship analysis with strengths, challenges, and overall assessment.
+         * The weighted relationship balance and further strengths and challenges that complement the interpretation.
          */
         analysis: {
             /**
-             * Overall relationship analysis narrative based on aspect patterns.
+             * The weighted balance of ease and friction across the major inter-chart contacts, addressed to person 1.
              */
             overall: string;
             /**
-             * Areas where the relationship naturally thrives based on harmonious aspects.
+             * Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in interpretation, each read for this planet pair.
              */
             strengths: Array<string>;
             /**
-             * Potential friction points and growth opportunities from challenging aspects.
+             * Relationship challenges from the leading hard major contacts, prioritizing those not covered in interpretation, with ways to meet the tension.
              */
             challenges: Array<string>;
         };
@@ -15793,11 +15806,11 @@ export type PostAstrologyCompatibilityScoreResponses = {
             description: string;
         };
         /**
-         * Top relationship strengths based on harmonious inter-chart aspects. Each includes the planet pair, aspect type, and relationship-specific interpretation.
+         * Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in the synastry interpretation. Matches analysis.strengths on synastry for the same ordered pair.
          */
         strengths: Array<string>;
         /**
-         * Potential friction points based on challenging inter-chart aspects. Each includes specific guidance for navigating the tension.
+         * Relationship challenges from the leading hard major contacts, prioritizing those not covered in the synastry interpretation, with ways to meet the tension. Matches analysis.challenges on synastry for the same ordered pair.
          */
         challenges: Array<string>;
         /**
@@ -15854,7 +15867,7 @@ export type PostAstrologyCompatibilityScoreResponses = {
              */
             interpretation: 'harmonious' | 'challenging' | 'neutral';
             /**
-             * Relationship-specific interpretation of this aspect between the two charts.
+             * The inter-chart contact and what it means for this planet pair, addressed to person 1 as you and person 2 as they. Matches meaning.description.short on synastry for the same ordered pair.
              */
             description: string;
         }>;
