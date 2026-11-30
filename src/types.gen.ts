@@ -11073,7 +11073,7 @@ export type GetAstrologyMoonPhaseCurrentResponses = {
          */
         meaning?: {
             /**
-             * Moon phase display name.
+             * Display name of the phase the reading covers, translated to the requested language: on the date a New Moon, First Quarter Moon, Full Moon or Last Quarter Moon is exact, that phase; otherwise the phase in progress. The canonical English value for logic is phase.
              */
             name: string;
             /**
@@ -11081,7 +11081,7 @@ export type GetAstrologyMoonPhaseCurrentResponses = {
              */
             symbol: string;
             /**
-             * Astrological interpretation of this lunar phase and its influence on activities, emotions, and intentions.
+             * Reading of this lunar phase with the Moon in its current sign: what the day favors, its gift, and its strain with the way through. Written to the reader in the second person; consecutive days in the same phase and sign read different text.
              */
             description: string;
             /**
@@ -11096,6 +11096,19 @@ export type GetAstrologyMoonPhaseCurrentResponses = {
              * Illumination range description for this phase.
              */
             illumination: string;
+        };
+        /**
+         * Moon phase interpretation for the requested date, time and timezone, composed from the phase, the Moon sign and the coming primary phase.
+         */
+        interpretation: {
+            /**
+             * One sentence naming the phase and the Moon sign and what the day favors. On the day a primary phase is exact, it names that primary.
+             */
+            summary: string;
+            /**
+             * Daily moon phase reading: the gift and strain of the phase in the Moon sign; the primary phase (New Moon, First Quarter Moon, Full Moon or Last Quarter Moon) when it is exact today or tomorrow, otherwise how far the phase has run between two primaries; the next primary phase and its date in the request timezone; and a closing line for the day, written with its reading. Paragraphs are separated by blank lines; the same request inputs read the same text.
+             */
+            detailed: string;
         };
     };
 };
@@ -11260,7 +11273,7 @@ export type GetAstrologyMoonPhaseUpcomingResponses = {
              */
             date: string;
             /**
-             * Lunar phase name (New Moon, First Quarter Moon, Full Moon, Third Quarter Moon).
+             * Lunar phase name, canonical English in every language: New Moon, First Quarter Moon, Full Moon or Last Quarter Moon.
              */
             phase: string;
         }>;
@@ -11440,7 +11453,7 @@ export type GetAstrologyMoonPhaseCalendarByYearByMonthResponses = {
              */
             date: string;
             /**
-             * Lunar phase name for this date.
+             * Lunar phase name for this date, canonical English in every language. A quarter day carries New Moon, First Quarter Moon, Full Moon or Last Quarter Moon; other days Waxing Crescent Moon, Waxing Gibbous Moon, Waning Gibbous Moon or Waning Crescent Moon.
              */
             phase: string;
             /**
@@ -20771,9 +20784,9 @@ export type PostVedicAstrologyDashaCurrentResponses = {
              */
             nominalStartDate?: string;
             /**
-             * Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
+             * Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
              */
-            interpretation?: string;
+            interpretation: string;
             /**
              * KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
              */
@@ -20863,9 +20876,9 @@ export type PostVedicAstrologyDashaCurrentResponses = {
              */
             nominalStartDate?: string;
             /**
-             * Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
+             * Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
              */
-            interpretation?: string;
+            interpretation: string;
             /**
              * KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
              */
@@ -20959,9 +20972,9 @@ export type PostVedicAstrologyDashaCurrentResponses = {
              */
             nominalStartDate?: string;
             /**
-             * Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
+             * Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
              */
-            interpretation?: string;
+            interpretation: string;
             /**
              * KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
              */
@@ -21059,9 +21072,9 @@ export type PostVedicAstrologyDashaCurrentResponses = {
              */
             nominalStartDate?: string;
             /**
-             * Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
+             * Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
              */
-            interpretation?: string;
+            interpretation: string;
             /**
              * KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
              */
@@ -21163,9 +21176,9 @@ export type PostVedicAstrologyDashaCurrentResponses = {
              */
             nominalStartDate?: string;
             /**
-             * Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
+             * Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
              */
-            interpretation?: string;
+            interpretation: string;
             /**
              * KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
              */
@@ -21245,6 +21258,19 @@ export type PostVedicAstrologyDashaCurrentResponses = {
              * Parent Sookshma dasha lord under which this Prana dasha runs.
              */
             sookshmaLord: 'Ketu' | 'Venus' | 'Sun' | 'Moon' | 'Mars' | 'Rahu' | 'Jupiter' | 'Saturn' | 'Mercury';
+        };
+        /**
+         * Composed Vimshottari reading of the current life phase and what comes next, based on the birth chart in the selected ayanamsa.
+         */
+        interpretation: {
+            /**
+             * Overview of the running Mahadasha and Antardasha at datetime, or now when omitted, with the approaching major transition when applicable.
+             */
+            summary: string;
+            /**
+             * Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs are separated by blank lines.
+             */
+            detailed: string;
         };
         /**
          * Houses common to the significators of the running dasha lords. In KP a matter fructifies under lords that jointly signify the houses of that matter, so these two sets are what a prediction is checked against.
@@ -21631,9 +21657,9 @@ export type PostVedicAstrologyDashaMajorResponses = {
              */
             nominalStartDate?: string;
             /**
-             * Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
+             * Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
              */
-            interpretation?: string;
+            interpretation: string;
             /**
              * KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
              */
@@ -21945,9 +21971,9 @@ export type PostVedicAstrologyDashaSubByMahadashaResponses = {
              */
             nominalStartDate?: string;
             /**
-             * Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
+             * Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
              */
-            interpretation?: string;
+            interpretation: string;
             /**
              * KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
              */
@@ -22037,9 +22063,9 @@ export type PostVedicAstrologyDashaSubByMahadashaResponses = {
              */
             nominalStartDate?: string;
             /**
-             * Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
+             * Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
              */
-            interpretation?: string;
+            interpretation: string;
             /**
              * KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
              */
@@ -22359,9 +22385,9 @@ export type PostVedicAstrologyDashaSubByMahadashaByAntardashaResponses = {
              */
             nominalStartDate?: string;
             /**
-             * Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
+             * Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
              */
-            interpretation?: string;
+            interpretation: string;
             /**
              * KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
              */
@@ -22455,9 +22481,9 @@ export type PostVedicAstrologyDashaSubByMahadashaByAntardashaResponses = {
              */
             nominalStartDate?: string;
             /**
-             * Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
+             * Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
              */
-            interpretation?: string;
+            interpretation: string;
             /**
              * KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
              */
@@ -22789,9 +22815,9 @@ export type PostVedicAstrologyDashaSubByMahadashaByAntardashaByPratyantardashaRe
              */
             nominalStartDate?: string;
             /**
-             * Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
+             * Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
              */
-            interpretation?: string;
+            interpretation: string;
             /**
              * KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
              */
@@ -22889,9 +22915,9 @@ export type PostVedicAstrologyDashaSubByMahadashaByAntardashaByPratyantardashaRe
              */
             nominalStartDate?: string;
             /**
-             * Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
+             * Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
              */
-            interpretation?: string;
+            interpretation: string;
             /**
              * KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
              */
@@ -23235,9 +23261,9 @@ export type PostVedicAstrologyDashaSubByMahadashaByAntardashaByPratyantardashaBy
              */
             nominalStartDate?: string;
             /**
-             * Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
+             * Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
              */
-            interpretation?: string;
+            interpretation: string;
             /**
              * KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
              */
@@ -23339,9 +23365,9 @@ export type PostVedicAstrologyDashaSubByMahadashaByAntardashaByPratyantardashaBy
              */
             nominalStartDate?: string;
             /**
-             * Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
+             * Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
              */
-            interpretation?: string;
+            interpretation: string;
             /**
              * KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
              */
