@@ -2302,7 +2302,7 @@ const { data } = await roxy.crystals.listCrystals({
   },
 });
 
-// Get crystal by id - Crystal healing properties API
+// Get crystal by id - Crystal meanings API
 const { data } = await roxy.crystals.getCrystal({ path: { id: 'amethyst' } });
 ```
 

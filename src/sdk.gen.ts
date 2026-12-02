@@ -3328,7 +3328,7 @@ export class Tarot extends HeyApiClient {
     /**
      * Three card spread, past present future - Tarot spread API
      *
-     * Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position includes a drawn card with reversal state, keywords, full meaning, and position-specific interpretation. Returns a summary connecting all three cards. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.
+     * Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position reads its drawn card in place, by its orientation, beside the full card meaning and keywords, and the summary reads the three cards together as one story. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.
      */
     public castThreeCard<ThrowOnError extends boolean = false>(options: Options<PostTarotSpreadsThreeCardData, ThrowOnError>): RequestResult<PostTarotSpreadsThreeCardResponses, PostTarotSpreadsThreeCardErrors, ThrowOnError> {
         return (options.client ?? this.client).post<PostTarotSpreadsThreeCardResponses, PostTarotSpreadsThreeCardErrors, ThrowOnError>({
@@ -3345,7 +3345,7 @@ export class Tarot extends HeyApiClient {
     /**
      * Celtic Cross spread, 10 cards - Tarot spread API
      *
-     * Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what is approaching in weeks ahead), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
+     * Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what may be approaching), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where the pattern could culminate). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each position reads its drawn card in place, upright or reversed, and the summary reads the cross whole.
      */
     public castCelticCross<ThrowOnError extends boolean = false>(options: Options<PostTarotSpreadsCelticCrossData, ThrowOnError>): RequestResult<PostTarotSpreadsCelticCrossResponses, PostTarotSpreadsCelticCrossErrors, ThrowOnError> {
         return (options.client ?? this.client).post<PostTarotSpreadsCelticCrossResponses, PostTarotSpreadsCelticCrossErrors, ThrowOnError>({
@@ -3362,7 +3362,7 @@ export class Tarot extends HeyApiClient {
     /**
      * Love spread, 5 cards - Relationship tarot reading API
      *
-     * Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (their emotional perspective, desires, and energy), Relationship Dynamic (the current energy and connection between you both), Challenge (obstacles needing attention, healing, or communication), and Outcome (where this romantic connection is naturally heading). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reveals emotional truths combining traditional tarot relationship wisdom with modern relationship psychology. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.
+     * Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (the other side of the connection, a perspective to weigh), Relationship Dynamic (the current energy and connection between you both), Challenge (the pattern that needs attention or communication), and Outcome (one direction the connection could take). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reads its drawn card in place, upright or reversed, and the summary reads the five cards together. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.
      */
     public castLoveSpread<ThrowOnError extends boolean = false>(options: Options<PostTarotSpreadsLoveData, ThrowOnError>): RequestResult<PostTarotSpreadsLoveResponses, PostTarotSpreadsLoveErrors, ThrowOnError> {
         return (options.client ?? this.client).post<PostTarotSpreadsLoveResponses, PostTarotSpreadsLoveErrors, ThrowOnError>({
@@ -3379,7 +3379,7 @@ export class Tarot extends HeyApiClient {
     /**
      * Career spread, 7 cards - Career tarot reading API
      *
-     * Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (where your professional journey is heading if you follow the guidance). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Combines traditional tarot wisdom with modern SWOT business analysis for practical professional insight. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.
+     * Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (one direction your work could take). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Each position reads its drawn card through its SWOT role, upright or reversed, and the summary weighs strengths against weaknesses and the situation against the outcome. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.
      */
     public castCareerSpread<ThrowOnError extends boolean = false>(options: Options<PostTarotSpreadsCareerData, ThrowOnError>): RequestResult<PostTarotSpreadsCareerResponses, PostTarotSpreadsCareerErrors, ThrowOnError> {
         return (options.client ?? this.client).post<PostTarotSpreadsCareerResponses, PostTarotSpreadsCareerErrors, ThrowOnError>({
@@ -3764,7 +3764,7 @@ export class Crystals extends HeyApiClient {
     /**
      * Crystals by zodiac sign - Zodiac birthstone API
      *
-     * Get healing crystals and gemstones associated with a specific zodiac sign. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Supports all 12 zodiac signs from Aries through Pisces. Perfect for personalized crystal recommendations based on astrological birth chart data.
+     * Get healing crystals and gemstones associated with a specific zodiac sign. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Supports all 12 zodiac signs from Aries through Pisces. Perfect for personalized crystal recommendations based on astrological birth chart data.
      */
     public getCrystalsByZodiac<ThrowOnError extends boolean = false>(options: Options<GetCrystalsZodiacBySignData, ThrowOnError>): RequestResult<GetCrystalsZodiacBySignResponses, GetCrystalsZodiacBySignErrors, ThrowOnError> {
         return (options.client ?? this.client).get<GetCrystalsZodiacBySignResponses, GetCrystalsZodiacBySignErrors, ThrowOnError>({
@@ -3777,7 +3777,7 @@ export class Crystals extends HeyApiClient {
     /**
      * Crystals by chakra - Chakra healing stones API
      *
-     * Get healing crystals and gemstones that resonate with a specific chakra energy center. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Supports all 7 primary chakras: Root, Sacral, Solar Plexus, Heart, Throat, Third Eye, and Crown. Essential for crystal grid building, chakra balancing, and energy healing applications.
+     * Get healing crystals and gemstones that resonate with a specific chakra energy center. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Supports all 7 primary chakras: Root, Sacral, Solar Plexus, Heart, Throat, Third Eye, and Crown. Essential for crystal grid building, chakra balancing, and energy healing applications.
      */
     public getCrystalsByChakra<ThrowOnError extends boolean = false>(options: Options<GetCrystalsChakraByChakraData, ThrowOnError>): RequestResult<GetCrystalsChakraByChakraResponses, GetCrystalsChakraByChakraErrors, ThrowOnError> {
         return (options.client ?? this.client).get<GetCrystalsChakraByChakraResponses, GetCrystalsChakraByChakraErrors, ThrowOnError>({
@@ -3790,7 +3790,7 @@ export class Crystals extends HeyApiClient {
     /**
      * Crystals by element - Elemental crystal lookup API
      *
-     * Get healing crystals and gemstones associated with a specific natural element. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Supports five elements: Earth, Water, Fire, Air, and Storm. Essential for elemental crystal selection, nature-based healing, and element-themed crystal grid applications.
+     * Get healing crystals and gemstones associated with a specific natural element. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Supports five elements: Earth, Water, Fire, Air, and Storm. Essential for elemental crystal selection, nature-based healing, and element-themed crystal grid applications.
      */
     public getCrystalsByElement<ThrowOnError extends boolean = false>(options: Options<GetCrystalsElementByElementData, ThrowOnError>): RequestResult<GetCrystalsElementByElementResponses, GetCrystalsElementByElementErrors, ThrowOnError> {
         return (options.client ?? this.client).get<GetCrystalsElementByElementResponses, GetCrystalsElementByElementErrors, ThrowOnError>({
@@ -3803,7 +3803,7 @@ export class Crystals extends HeyApiClient {
     /**
      * Birthstones by month - Birthstone lookup API
      *
-     * Get the traditional birthstone crystals for a given birth month. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Based on GIA-authoritative birthstone assignments. Perfect for birthday gift recommendations, personalized crystal suggestions, and birthstone jewelry applications.
+     * Get the traditional birthstone crystals for a given birth month. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Based on GIA-authoritative birthstone assignments. Perfect for birthday gift recommendations, personalized crystal suggestions, and birthstone jewelry applications.
      */
     public getBirthstones<ThrowOnError extends boolean = false>(options: Options<GetCrystalsBirthstoneByMonthData, ThrowOnError>): RequestResult<GetCrystalsBirthstoneByMonthResponses, GetCrystalsBirthstoneByMonthErrors, ThrowOnError> {
         return (options.client ?? this.client).get<GetCrystalsBirthstoneByMonthResponses, GetCrystalsBirthstoneByMonthErrors, ThrowOnError>({
@@ -3816,7 +3816,7 @@ export class Crystals extends HeyApiClient {
     /**
      * Search crystals - Crystal search API
      *
-     * Search for healing crystals by keyword or name. Matches against crystal names, healing keywords, descriptions, and spiritual/emotional/physical meaning fields. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Useful for building crystal search bars, keyword-based recommendation features, and healing property lookups.
+     * Search for healing crystals by keyword or name. Matches against crystal names, theme keywords, descriptions, and spiritual/emotional/physical meaning fields. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Useful for building crystal search bars, keyword-based recommendation features, and crystal meaning lookups.
      */
     public searchCrystals<ThrowOnError extends boolean = false>(options: Options<GetCrystalsSearchData, ThrowOnError>): RequestResult<GetCrystalsSearchResponses, GetCrystalsSearchErrors, ThrowOnError> {
         return (options.client ?? this.client).get<GetCrystalsSearchResponses, GetCrystalsSearchErrors, ThrowOnError>({
@@ -3829,7 +3829,7 @@ export class Crystals extends HeyApiClient {
     /**
      * Crystal pairings - Crystal combination API
      *
-     * Get crystals that pair well with a given crystal for enhanced healing combinations. Returns the source crystal along with its recommended companion stones and their properties. Essential for crystal grid building, healing combination recommendations, and crystal shop cross-sell features.
+     * Get crystals that pair well with a given crystal as complementary combinations. Returns the source crystal along with its recommended companion stones and their properties. Essential for crystal grid building, combination recommendations, and crystal shop cross-sell features.
      */
     public getCrystalPairings<ThrowOnError extends boolean = false>(options: Options<GetCrystalsPairingsByIdData, ThrowOnError>): RequestResult<GetCrystalsPairingsByIdResponses, GetCrystalsPairingsByIdErrors, ThrowOnError> {
         return (options.client ?? this.client).get<GetCrystalsPairingsByIdResponses, GetCrystalsPairingsByIdErrors, ThrowOnError>({
@@ -3842,7 +3842,7 @@ export class Crystals extends HeyApiClient {
     /**
      * Daily crystal - Crystal of the day API
      *
-     * Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical healing properties. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.
+     * Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical meanings. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.
      */
     public getDailyCrystal<ThrowOnError extends boolean = false>(options?: Options<PostCrystalsDailyData, ThrowOnError>): RequestResult<PostCrystalsDailyResponses, PostCrystalsDailyErrors, ThrowOnError> {
         return (options?.client ?? this.client).post<PostCrystalsDailyResponses, PostCrystalsDailyErrors, ThrowOnError>({
@@ -3859,7 +3859,7 @@ export class Crystals extends HeyApiClient {
     /**
      * Random crystal - Crystal discovery API
      *
-     * Get a randomly selected healing crystal as a discovery teaser. Returns a different crystal on each request (non-deterministic). Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical healing properties. Perfect for crystal discovery features, surprise crystal picks, crystal roulette games, and exploration widgets. For a deterministic daily crystal that is the same for all users on a given date, use the /daily endpoint instead.
+     * Get a randomly selected healing crystal as a discovery teaser. Returns a different crystal on each request (non-deterministic). Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical meanings. Perfect for crystal discovery features, surprise crystal picks, crystal roulette games, and exploration widgets. For a deterministic daily crystal that is the same for all users on a given date, use the /daily endpoint instead.
      */
     public getRandomCrystal<ThrowOnError extends boolean = false>(options?: Options<GetCrystalsRandomData, ThrowOnError>): RequestResult<GetCrystalsRandomResponses, GetCrystalsRandomErrors, ThrowOnError> {
         return (options?.client ?? this.client).get<GetCrystalsRandomResponses, GetCrystalsRandomErrors, ThrowOnError>({
@@ -3898,7 +3898,7 @@ export class Crystals extends HeyApiClient {
     /**
      * List all crystals - Crystal healing database API
      *
-     * Retrieve healing crystals and gemstones with pagination. Supports optional filtering by chakra, zodiac sign, element, color, or planet. Returns minimal summary fields per crystal. Use the detail endpoint for full healing properties. Perfect for building crystal explorer apps, healing stone guides, and personalized crystal recommendation engines.
+     * Retrieve healing crystals and gemstones with pagination. Supports optional filtering by chakra, zodiac sign, element, color, or planet. Returns minimal summary fields per crystal. Use the detail endpoint for full meanings. Perfect for building crystal explorer apps, healing stone guides, and personalized crystal recommendation engines.
      */
     public listCrystals<ThrowOnError extends boolean = false>(options?: Options<GetCrystalsData, ThrowOnError>): RequestResult<GetCrystalsResponses, GetCrystalsErrors, ThrowOnError> {
         return (options?.client ?? this.client).get<GetCrystalsResponses, GetCrystalsErrors, ThrowOnError>({
@@ -3909,9 +3909,9 @@ export class Crystals extends HeyApiClient {
     }
     
     /**
-     * Get crystal by id - Crystal healing properties API
+     * Get crystal by id - Crystal meanings API
      *
-     * Get complete healing properties and metaphysical data for a specific crystal or gemstone. Returns spiritual, emotional, and physical healing interpretations along with chakra associations, zodiac connections, elemental properties, and crystal pairing recommendations. Authoritative interpretations covering all major healing crystals.
+     * Get complete meanings and metaphysical data for a specific crystal or gemstone. Returns spiritual, emotional, and physical interpretations along with chakra associations, zodiac connections, elemental properties, and crystal pairing recommendations. Authoritative interpretations covering all major healing crystals.
      */
     public getCrystal<ThrowOnError extends boolean = false>(options: Options<GetCrystalsByIdData, ThrowOnError>): RequestResult<GetCrystalsByIdResponses, GetCrystalsByIdErrors, ThrowOnError> {
         return (options.client ?? this.client).get<GetCrystalsByIdResponses, GetCrystalsByIdErrors, ThrowOnError>({

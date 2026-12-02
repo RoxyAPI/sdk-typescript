@@ -8006,7 +8006,7 @@ export type DrawnCard = {
      */
     position: number;
     /**
-     * True if the card was drawn reversed (upside down). Reversed cards carry modified or blocked energy compared to upright position.
+     * True if the card was drawn reversed (upside down). Each card has its own reversed meaning, read through the position it lands in.
      */
     reversed: boolean;
     /**
@@ -14457,7 +14457,7 @@ export type PostAstrologySolarReturnResponses = {
              */
             purpose: string;
             /**
-             * Key life areas and themes highlighted by this solar return chart. Focus on these for the birthday year.
+             * Life areas this solar return emphasizes, most important first: the house of the return Sun, the house of the return Moon, then houses holding two or more bodies (at most four).
              */
             keyThemes: Array<string>;
         };
@@ -63253,13 +63253,13 @@ export type PostTarotSpreadsThreeCardResponses = {
              */
             name: string;
             /**
-             * Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+             * The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
              */
             interpretation: string;
             card: DrawnCard;
         }>;
         /**
-         * Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+         * The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
          */
         summary?: string;
     };
@@ -63442,13 +63442,13 @@ export type PostTarotSpreadsCelticCrossResponses = {
              */
             name: string;
             /**
-             * Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+             * The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
              */
             interpretation: string;
             card: DrawnCard;
         }>;
         /**
-         * Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+         * The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
          */
         summary?: string;
     };
@@ -63631,13 +63631,13 @@ export type PostTarotSpreadsLoveResponses = {
              */
             name: string;
             /**
-             * Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+             * The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
              */
             interpretation: string;
             card: DrawnCard;
         }>;
         /**
-         * Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+         * The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
          */
         summary?: string;
     };
@@ -63820,13 +63820,13 @@ export type PostTarotSpreadsCareerResponses = {
              */
             name: string;
             /**
-             * Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+             * The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
              */
             interpretation: string;
             card: DrawnCard;
         }>;
         /**
-         * Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+         * The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
          */
         summary?: string;
     };
@@ -64026,7 +64026,7 @@ export type PostTarotSpreadsCustomResponses = {
              */
             name: string;
             /**
-             * Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+             * The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
              */
             interpretation: string;
             card: DrawnCard;
@@ -70261,7 +70261,7 @@ export type GetCrystalsZodiacBySignResponses = {
          */
         offset: number;
         /**
-         * Crystal summaries for this zodiac sign. Call /crystals/{id} for full healing properties.
+         * Crystal summaries for this zodiac sign. Call /crystals/{id} for full meanings.
          */
         crystals: Array<{
             /**
@@ -70457,7 +70457,7 @@ export type GetCrystalsChakraByChakraResponses = {
          */
         offset: number;
         /**
-         * Crystal summaries for this chakra. Call /crystals/{id} for full healing properties.
+         * Crystal summaries for this chakra. Call /crystals/{id} for full meanings.
          */
         crystals: Array<{
             /**
@@ -70653,7 +70653,7 @@ export type GetCrystalsElementByElementResponses = {
          */
         offset: number;
         /**
-         * Crystal summaries for this element. Call /crystals/{id} for full healing properties.
+         * Crystal summaries for this element. Call /crystals/{id} for full meanings.
          */
         crystals: Array<{
             /**
@@ -70837,7 +70837,7 @@ export type GetCrystalsBirthstoneByMonthResponses = {
          */
         total: number;
         /**
-         * Birthstone crystals for this month. Call /crystals/{id} for full healing properties.
+         * Birthstone crystals for this month. Call /crystals/{id} for full meanings.
          */
         crystals: Array<{
             /**
@@ -71032,7 +71032,7 @@ export type GetCrystalsSearchResponses = {
          */
         offset: number;
         /**
-         * Matching crystal summaries. Call /crystals/{id} for full healing properties.
+         * Matching crystal summaries. Call /crystals/{id} for full meanings.
          */
         crystals: Array<{
             /**
@@ -71257,7 +71257,7 @@ export type GetCrystalsPairingsByIdResponses = {
              */
             chakras: Array<string>;
             /**
-             * Healing property keywords for the paired crystal. Null when keyword data is unavailable.
+             * Theme keywords for the paired crystal. Null when keyword data is unavailable.
              */
             keywords: Array<string> | null;
         }>;
@@ -71429,7 +71429,7 @@ export type PostCrystalsDailyResponses = {
          */
         name: string;
         /**
-         * URL-safe identifier. Call /crystals/{id} for full healing properties.
+         * URL-safe identifier. Call /crystals/{id} for full meanings.
          */
         id: string;
         /**
@@ -71437,7 +71437,7 @@ export type PostCrystalsDailyResponses = {
          */
         imageUrl: string | null;
         /**
-         * Overview of the crystal covering primary healing purpose and benefits.
+         * Overview of the crystal: what the stone is and its place in crystal lore.
          */
         description: string;
         /**
@@ -71603,7 +71603,7 @@ export type GetCrystalsRandomResponses = {
          */
         name: string;
         /**
-         * URL-safe identifier. Call /crystals/{id} for full healing properties.
+         * URL-safe identifier. Call /crystals/{id} for full meanings.
          */
         id: string;
         /**
@@ -71611,7 +71611,7 @@ export type GetCrystalsRandomResponses = {
          */
         imageUrl: string | null;
         /**
-         * Overview of the crystal covering primary healing purpose and benefits.
+         * Overview of the crystal: what the stone is and its place in crystal lore.
          */
         description: string;
         /**
@@ -71956,7 +71956,7 @@ export type GetCrystalsData = {
          */
         zodiac?: 'aries' | 'taurus' | 'gemini' | 'cancer' | 'leo' | 'virgo' | 'libra' | 'scorpio' | 'sagittarius' | 'capricorn' | 'aquarius' | 'pisces';
         /**
-         * Filter by elemental association, case-insensitive. Valid values: Earth, Water, Fire, Air, Storm.
+         * Filter by elemental association, case-insensitive. Valid values: Earth, Water, Fire, Air.
          */
         element?: 'Earth' | 'Water' | 'Fire' | 'Air' | 'Storm';
         /**
@@ -72310,7 +72310,7 @@ export type GetCrystalsByIdError = GetCrystalsByIdErrors[keyof GetCrystalsByIdEr
 
 export type GetCrystalsByIdResponses = {
     /**
-     * Complete crystal healing properties with all associations
+     * Complete crystal meanings with all associations
      */
     200: {
         /**
@@ -72326,23 +72326,23 @@ export type GetCrystalsByIdResponses = {
          */
         imageUrl: string | null;
         /**
-         * Overview of the crystal covering its primary healing purpose, spiritual significance, and key benefits.
+         * Overview of the crystal: what the stone is, where it comes from, and its place in crystal lore.
          */
         description: string;
         /**
-         * Detailed healing interpretations across three areas: spiritual and metaphysical, emotional and psychological, and physical body associations.
+         * Interpretations across three areas: spiritual and metaphysical, emotional and psychological, and the stone in physical practice and care.
          */
         meaning: {
             /**
-             * Spiritual and metaphysical healing properties including energy work, meditation benefits, and higher consciousness connections. Null when spiritual interpretation is unavailable.
+             * Spiritual and metaphysical associations from crystal lore: chakra placement, meditation and contemplative practice. Null when spiritual interpretation is unavailable.
              */
             spiritual: string | null;
             /**
-             * Emotional healing properties including stress relief, relationship support, and emotional balance benefits.
+             * Emotional and psychological qualities crystal tradition associates with this stone.
              */
             emotional: string;
             /**
-             * Physical healing associations traditionally attributed to this crystal in crystal healing practice. Null when physical healing data is unavailable.
+             * The stone in practice: how it is traditionally worn, carried, placed and cared for, with any handling or water safety note. Null when unavailable.
              */
             physical: string | null;
         };
@@ -72375,7 +72375,7 @@ export type GetCrystalsByIdResponses = {
          */
         numericalVibration: number;
         /**
-         * Keywords capturing the core healing properties and spiritual themes of this crystal. The count varies by stone, from a single keyword up to twenty. Null when keyword data is unavailable.
+         * Keywords capturing the core themes of this crystal in crystal lore. The count varies by stone, from a single keyword up to twenty. Null when keyword data is unavailable.
          */
         keywords: Array<string> | null;
         /**
@@ -72387,7 +72387,7 @@ export type GetCrystalsByIdResponses = {
          */
         affirmation: string;
         /**
-         * Crystal identifiers that pair well with this stone for enhanced healing combinations. Use for crystal grid and pairing recommendations.
+         * Crystal identifiers that pair well with this stone as complementary combinations. Use for crystal grid and pairing recommendations.
          */
         pairsWith: Array<string>;
     };
