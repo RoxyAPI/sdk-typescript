@@ -596,11 +596,11 @@ export type HousesResponse = {
 
 export type AspectsResponse = {
     /**
-     * Date used for this aspect calculation (YYYY-MM-DD).
+     * Date used for this aspect calculation, on the clock of the request timezone (YYYY-MM-DD).
      */
     date: string;
     /**
-     * Time used for this calculation (HH:MM:SS).
+     * Time used for this calculation, on the clock of the request timezone (HH:MM:SS).
      */
     time: string;
     /**
@@ -893,11 +893,11 @@ export type AspectPatternsRequest = {
 
 export type TransitsResponse = {
     /**
-     * Date of the transit calculation (YYYY-MM-DD).
+     * Date of the transit calculation, on the clock of the request timezone (YYYY-MM-DD).
      */
     transitDate: string;
     /**
-     * Time of the transit calculation (HH:MM:SS, 24-hour).
+     * Time of the transit calculation, on the clock of the request timezone (HH:MM:SS, 24-hour).
      */
     transitTime: string;
     /**
@@ -2452,9 +2452,13 @@ export type BirthChartResponse = {
              */
             graha: string;
             /**
-             * Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+             * Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
              */
             longitude: number;
+            /**
+             * Degree within this rashi (0-29.999).
+             */
+            degreeInRashi: number;
             nakshatra: {
                 /**
                  * Nakshatra (lunar mansion, 1 of 27) the planet occupies.
@@ -2509,9 +2513,13 @@ export type BirthChartResponse = {
              */
             graha: string;
             /**
-             * Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+             * Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
              */
             longitude: number;
+            /**
+             * Degree within this rashi (0-29.999).
+             */
+            degreeInRashi: number;
             nakshatra: {
                 /**
                  * Nakshatra (lunar mansion, 1 of 27) the planet occupies.
@@ -2566,9 +2574,13 @@ export type BirthChartResponse = {
              */
             graha: string;
             /**
-             * Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+             * Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
              */
             longitude: number;
+            /**
+             * Degree within this rashi (0-29.999).
+             */
+            degreeInRashi: number;
             nakshatra: {
                 /**
                  * Nakshatra (lunar mansion, 1 of 27) the planet occupies.
@@ -2623,9 +2635,13 @@ export type BirthChartResponse = {
              */
             graha: string;
             /**
-             * Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+             * Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
              */
             longitude: number;
+            /**
+             * Degree within this rashi (0-29.999).
+             */
+            degreeInRashi: number;
             nakshatra: {
                 /**
                  * Nakshatra (lunar mansion, 1 of 27) the planet occupies.
@@ -2680,9 +2696,13 @@ export type BirthChartResponse = {
              */
             graha: string;
             /**
-             * Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+             * Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
              */
             longitude: number;
+            /**
+             * Degree within this rashi (0-29.999).
+             */
+            degreeInRashi: number;
             nakshatra: {
                 /**
                  * Nakshatra (lunar mansion, 1 of 27) the planet occupies.
@@ -2737,9 +2757,13 @@ export type BirthChartResponse = {
              */
             graha: string;
             /**
-             * Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+             * Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
              */
             longitude: number;
+            /**
+             * Degree within this rashi (0-29.999).
+             */
+            degreeInRashi: number;
             nakshatra: {
                 /**
                  * Nakshatra (lunar mansion, 1 of 27) the planet occupies.
@@ -2794,9 +2818,13 @@ export type BirthChartResponse = {
              */
             graha: string;
             /**
-             * Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+             * Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
              */
             longitude: number;
+            /**
+             * Degree within this rashi (0-29.999).
+             */
+            degreeInRashi: number;
             nakshatra: {
                 /**
                  * Nakshatra (lunar mansion, 1 of 27) the planet occupies.
@@ -2851,9 +2879,13 @@ export type BirthChartResponse = {
              */
             graha: string;
             /**
-             * Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+             * Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
              */
             longitude: number;
+            /**
+             * Degree within this rashi (0-29.999).
+             */
+            degreeInRashi: number;
             nakshatra: {
                 /**
                  * Nakshatra (lunar mansion, 1 of 27) the planet occupies.
@@ -2908,9 +2940,13 @@ export type BirthChartResponse = {
              */
             graha: string;
             /**
-             * Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+             * Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
              */
             longitude: number;
+            /**
+             * Degree within this rashi (0-29.999).
+             */
+            degreeInRashi: number;
             nakshatra: {
                 /**
                  * Nakshatra (lunar mansion, 1 of 27) the planet occupies.
@@ -2965,9 +3001,13 @@ export type BirthChartResponse = {
              */
             graha: string;
             /**
-             * Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+             * Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
              */
             longitude: number;
+            /**
+             * Degree within this rashi (0-29.999).
+             */
+            degreeInRashi: number;
             nakshatra: {
                 /**
                  * Nakshatra (lunar mansion, 1 of 27) the planet occupies.
@@ -3022,9 +3062,13 @@ export type BirthChartResponse = {
              */
             graha: string;
             /**
-             * Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+             * Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
              */
             longitude: number;
+            /**
+             * Degree within this rashi (0-29.999).
+             */
+            degreeInRashi: number;
             nakshatra: {
                 /**
                  * Nakshatra (lunar mansion, 1 of 27) the planet occupies.
@@ -3079,9 +3123,13 @@ export type BirthChartResponse = {
              */
             graha: string;
             /**
-             * Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+             * Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
              */
             longitude: number;
+            /**
+             * Degree within this rashi (0-29.999).
+             */
+            degreeInRashi: number;
             nakshatra: {
                 /**
                  * Nakshatra (lunar mansion, 1 of 27) the planet occupies.
@@ -3156,7 +3204,7 @@ export type BirthChartResponse = {
          */
         rashi: string;
         /**
-         * Degrees advanced into the sign, 0 to 30. This is the figure a chart displays beside the sign.
+         * Degree within the rashi (0-29.999).
          */
         degreeInRashi: number;
         /**
@@ -3327,7 +3375,11 @@ export type BirthChartResponse = {
              */
             rashi: string;
             /**
-             * Sidereal longitude in degrees (0-360) using Lahiri ayanamsa. Precise position used for aspect calculations, divisional chart mapping, and transit analysis.
+             * Degree within the rashi (0-29.999).
+             */
+            degreeInRashi: number;
+            /**
+             * Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Precise position used for aspect calculations, divisional chart mapping, and transit analysis.
              */
             longitude: number;
             /**
@@ -3468,7 +3520,11 @@ export type NavamsaResponse = {
                  */
                 rashi: string;
                 /**
-                 * Sidereal longitude in degrees (0-360) using Lahiri ayanamsa. Same as D1 birth chart longitude, preserved for cross-chart reference and aspect analysis.
+                 * Degrees advanced into the Navamsa sign, 0 to 30. This is the figure a D9 chart displays beside the sign: the D1 degree within its rashi multiplied by nine.
+                 */
+                degreeInRashi: number;
+                /**
+                 * D1 sidereal longitude in degrees (0-360), in the frame reported by `frame`. Carried over from the birth chart for cross-chart reference; it is not a position in the D9 sign, which is `degreeInRashi`.
                  */
                 longitude: number;
                 /**
@@ -3519,9 +3575,13 @@ export type NavamsaResponse = {
                  */
                 graha: string;
                 /**
-                 * Original sidereal longitude in degrees (0-360), same as the D1 birth chart. Preserved for cross-chart reference.
+                 * D1 sidereal longitude in degrees (0-360), carried over from the birth chart for cross-chart reference.
                  */
                 longitude: number;
+                /**
+                 * Degrees advanced into this Navamsa sign, 0 to 30. The figure a D9 chart displays beside the sign.
+                 */
+                degreeInRashi: number;
                 /**
                  * Nakshatra (lunar mansion) data for this planet, carried over from the D1 chart.
                  */
@@ -3666,7 +3726,11 @@ export type DivisionalChartResponse = {
                  */
                 rashi: string;
                 /**
-                 * Original sidereal longitude in degrees (0-360) using Lahiri ayanamsa, same as D1 birth chart. Sign placement changes per division but longitude is preserved for cross-chart reference.
+                 * Degrees advanced into the divisional sign, 0 to 30. This is the figure a varga chart displays beside the sign: the D1 degree within its rashi multiplied by the division number. Absent on D30, whose unequal segments define no degree.
+                 */
+                degreeInRashi?: number;
+                /**
+                 * D1 sidereal longitude in degrees (0-360), in the frame reported by `frame`. Carried over from the birth chart for cross-chart reference; it is not a position in the divisional sign, which is `degreeInRashi`.
                  */
                 longitude: number;
                 /**
@@ -3717,9 +3781,13 @@ export type DivisionalChartResponse = {
                  */
                 graha: string;
                 /**
-                 * Original sidereal longitude in degrees (0-360), same as the D1 birth chart. Preserved for cross-chart reference.
+                 * D1 sidereal longitude in degrees (0-360), carried over from the birth chart for cross-chart reference.
                  */
                 longitude: number;
+                /**
+                 * Degrees advanced into this divisional sign, 0 to 30. The figure a varga chart displays beside the sign. Absent on D30.
+                 */
+                degreeInRashi?: number;
                 /**
                  * Nakshatra (lunar mansion) data for this planet, carried over from the D1 chart.
                  */
@@ -4258,7 +4326,11 @@ export type PlanetaryPositionsResponse = {
          */
         rashi: string;
         /**
-         * Sidereal longitude in degrees (0-360) using Lahiri ayanamsa. Precise planetary position for chart calculations.
+         * Degree within the rashi (0-29.999).
+         */
+        degreeInRashi: number;
+        /**
+         * Sidereal longitude in degrees (0-360), in the frame selected by the ayanamsa request field (Lahiri when omitted). Precise planetary position for chart calculations.
          */
         longitude: number;
         /**
@@ -4808,22 +4880,39 @@ export type KpAyanamsaResponse = {
 
 export type KpPlanetsResponse = {
     /**
-     * Applied ayanamsa value in degrees
+     * Degrees subtracted from every tropical longitude in this response, the same value as frame.ayanamsaDegrees.
      */
     ayanamsa: number;
+    /**
+     * The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+     */
+    frame: {
+        /**
+         * Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+         */
+        ayanamsa: string;
+        /**
+         * Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+         */
+        ayanamsaDegrees: number;
+    };
     planets: Array<{
         /**
          * Vedic graha name (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu).
          */
         planet: string;
         /**
-         * KP sidereal longitude in degrees (0-360). Used to determine Placidus house placement and KP subdivision (sign, star, sub).
+         * Sidereal longitude in degrees (0-360), in the ayanamsa reported by frame. Sets the KP subdivision (sign, star, sub) of the planet.
          */
         longitude: number;
         /**
-         * Zodiac sign (rashi) this planet occupies in the sidereal zodiac.
+         * Zodiac sign (rashi) this planet occupies in the sidereal zodiac, read from longitude.
          */
         sign: string;
+        /**
+         * Degree within the zodiac sign (0-29.999).
+         */
+        degree: number;
         /**
          * Rashi lord (sign ruler). First level of the KP significator hierarchy. Its house ownership determines L4 significations.
          */
@@ -4845,7 +4934,7 @@ export type KpPlanetsResponse = {
          */
         pada: number;
         /**
-         * Star-lord (same as nakshatra lord in KP system)
+         * Star lord, the KP name for the nakshatra lord: always the same value as nakshatraLord.
          */
         starLord: string;
         /**
@@ -4904,9 +4993,22 @@ export type KpPlanetsRequest = {
 
 export type KpCuspsResponse = {
     /**
-     * Applied ayanamsa value in degrees
+     * Degrees subtracted from every tropical longitude in this response, the same value as frame.ayanamsaDegrees.
      */
     ayanamsa: number;
+    /**
+     * The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+     */
+    frame: {
+        /**
+         * Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+         */
+        ayanamsa: string;
+        /**
+         * Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+         */
+        ayanamsaDegrees: number;
+    };
     /**
      * House system used for calculations
      */
@@ -4917,13 +5019,17 @@ export type KpCuspsResponse = {
          */
         house: number;
         /**
-         * Cusp longitude in degrees (0-360)
+         * Sidereal cusp longitude in degrees (0-360), in the ayanamsa reported by frame.
          */
         longitude: number;
         /**
-         * Zodiac sign of the cusp
+         * Zodiac sign of the cusp, read from longitude.
          */
         sign: string;
+        /**
+         * Degree within the zodiac sign (0-29.999).
+         */
+        degree: number;
         /**
          * Rashi lord (sign ruler) of this cusp. In KP, the cusp sign lord is a significator for this house.
          */
@@ -4941,7 +5047,7 @@ export type KpCuspsResponse = {
          */
         pada: number;
         /**
-         * Star-lord (nakshatra lord)
+         * Star lord, the KP name for the nakshatra lord: always the same value as nakshatraLord.
          */
         starLord: string;
         /**
@@ -5026,7 +5132,7 @@ export type KpChartResponse = {
          */
         timezone: number;
         /**
-         * KP Newcomb ayanamsa value in degrees. Precession correction applied to convert tropical to sidereal positions.
+         * Degrees of the requested ayanamsa (named in ayanamsaType) subtracted from every tropical longitude to give the sidereal positions in this chart. The same value as frame.ayanamsaDegrees.
          */
         ayanamsa: number;
         /**
@@ -5039,17 +5145,34 @@ export type KpChartResponse = {
         houseSystem: string;
     };
     /**
+     * The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+     */
+    frame: {
+        /**
+         * Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+         */
+        ayanamsa: string;
+        /**
+         * Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+         */
+        ayanamsaDegrees: number;
+    };
+    /**
      * Ascendant (Lagna) details with full KP stellar hierarchy.
      */
     ascendant: {
         /**
-         * Sidereal longitude of Ascendant (Lagna) in degrees.
+         * Sidereal longitude of Ascendant (Lagna) in degrees (0-360), in the ayanamsa reported by frame.
          */
         longitude: number;
         /**
          * Zodiac sign of the Ascendant.
          */
         sign: string;
+        /**
+         * Degree within the zodiac sign (0-29.999).
+         */
+        degree: number;
         /**
          * Ruling planet of the Ascendant sign (the rashi lord). In KP this is the weakest of the four lords, ranked below the star lord and sub lord, but it still sets the broad temperament of the Lagna.
          */
@@ -5067,7 +5190,7 @@ export type KpChartResponse = {
          */
         pada: number;
         /**
-         * KP star lord of the Ascendant position.
+         * KP star lord of the Ascendant position, the KP name for the nakshatra lord: always the same value as nakshatraLord.
          */
         starLord: string;
         /**
@@ -5092,13 +5215,17 @@ export type KpChartResponse = {
          */
         house: number;
         /**
-         * Placidus cusp longitude in sidereal degrees.
+         * Placidus cusp longitude in sidereal degrees (0-360), in the ayanamsa reported by frame.
          */
         longitude: number;
         /**
          * Zodiac sign at the cusp.
          */
         sign: string;
+        /**
+         * Degree within the zodiac sign (0-29.999).
+         */
+        degree: number;
         /**
          * Lord of the zodiac sign at the cusp (house owner).
          */
@@ -5116,7 +5243,7 @@ export type KpChartResponse = {
          */
         pada: number;
         /**
-         * KP star lord of the cusp.
+         * KP star lord of the cusp, the KP name for the nakshatra lord: always the same value as nakshatraLord.
          */
         starLord: string;
         /**
@@ -5141,13 +5268,17 @@ export type KpChartResponse = {
          */
         planet: string;
         /**
-         * Sidereal longitude in degrees (KP ayanamsa corrected).
+         * Sidereal longitude in degrees (0-360), in the ayanamsa reported by frame.
          */
         longitude: number;
         /**
          * Zodiac sign the planet occupies.
          */
         sign: string;
+        /**
+         * Degree within the zodiac sign (0-29.999).
+         */
+        degree: number;
         /**
          * Rashi lord (sign ruler). First level of the KP significator hierarchy. Its house ownership determines L4 significations.
          */
@@ -5169,7 +5300,7 @@ export type KpChartResponse = {
          */
         pada: number;
         /**
-         * KP star lord, determines primary house signification.
+         * KP star lord, the KP name for the nakshatra lord: always the same value as nakshatraLord. Determines primary house signification.
          */
         starLord: string;
         /**
@@ -5198,13 +5329,17 @@ export type KpChartResponse = {
          */
         rahu: {
             /**
-             * Sidereal longitude of Rahu (North Node).
+             * Sidereal longitude of Rahu (North Node) in degrees (0-360), in the ayanamsa reported by frame.
              */
             longitude: number;
             /**
              * Zodiac sign Rahu occupies.
              */
             sign: string;
+            /**
+             * Degree within the zodiac sign (0-29.999).
+             */
+            degree: number;
             /**
              * Rashi lord of the sign Rahu occupies. Rahu has no sign of its own and acts as agent of this lord.
              */
@@ -5243,13 +5378,17 @@ export type KpChartResponse = {
          */
         ketu: {
             /**
-             * Sidereal longitude of Ketu (South Node). Always 180 degrees from Rahu.
+             * Sidereal longitude of Ketu (South Node) in degrees (0-360), in the ayanamsa reported by frame. Always 180 degrees from Rahu.
              */
             longitude: number;
             /**
              * Zodiac sign Ketu occupies.
              */
             sign: string;
+            /**
+             * Degree within the zodiac sign (0-29.999).
+             */
+            degree: number;
             /**
              * Rashi lord of the sign Ketu occupies. Ketu has no sign of its own and acts as agent of this lord.
              */
@@ -5382,7 +5521,7 @@ export type KpChartRequest = {
 
 export type KpRulingPlanetsResponse = {
     /**
-     * Calculation datetime (ISO 8601)
+     * The instant the ruling planets were read, in UTC (ISO 8601 with a Z suffix). The request datetime is local time in the request timezone, so 10:30 sent with timezone 5.5 comes back as 05:00Z; with datetime omitted it is the moment of computation.
      */
     datetime: string;
     /**
@@ -5447,7 +5586,7 @@ export type KpRulingPlanetsResponse = {
      */
     significators?: Array<{
         /**
-         * Planet abbreviation.
+         * Ruling planet name.
          */
         planet: string;
         /**
@@ -5469,11 +5608,11 @@ export type KpRulingPlanetsResponse = {
 
 export type KpRulingPlanetsIntervalResponse = {
     /**
-     * Start of the KP ruling planets interval range (ISO 8601).
+     * Start of the KP ruling planets interval range, echoed exactly as sent. Read as local time in the request timezone, as the request field is.
      */
     startDatetime: string;
     /**
-     * End of the KP ruling planets interval range (ISO 8601).
+     * End of the KP ruling planets interval range, echoed exactly as sent. Read as local time in the request timezone, as the request field is.
      */
     endDatetime: string;
     /**
@@ -5506,15 +5645,15 @@ export type KpRulingPlanetsIntervalResponse = {
      */
     intervals: Array<{
         /**
-         * UTC date for this interval (YYYY-MM-DD).
+         * Date for this interval (YYYY-MM-DD), local time in the request timezone.
          */
         date: string;
         /**
-         * UTC time for this interval (HH:MM, 24-hour).
+         * Time for this interval (HH:MM, 24-hour), local time in the request timezone.
          */
         time: string;
         /**
-         * Full ISO 8601 timestamp for this interval.
+         * Full datetime for this interval (YYYY-MM-DDTHH:MM:SS, no offset suffix), local time in the request timezone.
          */
         datetime: string;
         /**
@@ -5689,15 +5828,15 @@ export type KpSublordChangesResponse = {
      */
     changes: Array<{
         /**
-         * Date of the sublord boundary crossing (YYYY-MM-DD). Adjusted to requested timezone.
+         * Date of the sublord boundary crossing (YYYY-MM-DD), local time in the request timezone (UTC when timezone is omitted).
          */
         date: string;
         /**
-         * Sublord transition time (HH:MM, 24-hour): the instant is found to the second and shown rounded to the nearest minute. Adjusted to requested timezone.
+         * Sublord transition time (HH:MM, 24-hour), local time in the request timezone (UTC when timezone is omitted): the instant is found to the second and shown rounded to the nearest minute.
          */
         time: string;
         /**
-         * Full datetime of the KP sublord change. Adjusted to requested timezone for prashna kundali timing.
+         * Full datetime of the KP sublord change (YYYY-MM-DDTHH:MM:SS, no offset suffix), local time in the request timezone (UTC when timezone is omitted).
          */
         datetime: string;
         /**
@@ -5776,19 +5915,19 @@ export type KpRasiChangesResponse = {
      */
     changes: Array<{
         /**
-         * Date of the rasi ingress event (YYYY-MM-DD). Adjusted to requested timezone for local panchang use.
+         * Date of the rasi ingress event (YYYY-MM-DD), local time in the request timezone (UTC when timezone is omitted).
          */
         date: string;
         /**
-         * Ingress time (HH:MM, 24-hour): the instant is found to the second and shown rounded to the nearest minute. Adjusted to requested timezone.
+         * Ingress time (HH:MM, 24-hour), local time in the request timezone (UTC when timezone is omitted): the instant is found to the second and shown rounded to the nearest minute.
          */
         time: string;
         /**
-         * Full rasi parivartan datetime. Adjusted to requested timezone for transit calendar integration.
+         * Full rasi parivartan datetime (YYYY-MM-DDTHH:MM:SS, no offset suffix), local time in the request timezone (UTC when timezone is omitted).
          */
         datetime: string;
         /**
-         * Zodiac sign (rashi) the planet is leaving. One of 12 sidereal signs using KP ayanamsa.
+         * Zodiac sign (rashi) the planet is leaving. One of 12 sidereal signs in the requested ayanamsa.
          */
         fromSign: string;
         /**
@@ -5835,11 +5974,11 @@ export type KpRasiChangesRequest = {
 
 export type KpPlanetsIntervalResponse = {
     /**
-     * Start of the KP ephemeris interval range (ISO 8601).
+     * Start of the KP ephemeris interval range, echoed exactly as sent. Read as local time in the request timezone, as the request field is.
      */
     startDatetime: string;
     /**
-     * End of the KP ephemeris interval range (ISO 8601).
+     * End of the KP ephemeris interval range, echoed exactly as sent. Read as local time in the request timezone, as the request field is.
      */
     endDatetime: string;
     /**
@@ -5851,27 +5990,40 @@ export type KpPlanetsIntervalResponse = {
      */
     totalIntervals: number;
     /**
-     * Ayanamsa system used for this calculation. "kp-newcomb" = KP-Newcomb (dynamic), "kp-old" = Krishnamurti original (constant rate), "lahiri" = Lahiri/Chitrapaksha.
+     * Ayanamsa system used for this calculation, echoing the ayanamsa request field: "kp-newcomb", "kp-old", "lahiri" or "raman". The same value as frame.ayanamsa.
      */
     ayanamsa: string;
     /**
-     * Ayanamsa value in degrees used for sidereal conversion. Verify this against your reference source to confirm correct ayanamsa is applied.
+     * Ayanamsa value in degrees at startDatetime, the same value as frame.ayanamsaDegrees. Verify this against your reference source to confirm correct ayanamsa is applied.
      */
     ayanamsaValue: number;
+    /**
+     * The sidereal frame every longitude in this response was computed in, so a cached or forwarded payload is self describing. ayanamsaDegrees is read at startDatetime; each interval resolves the same named frame at its own instant, which moves by about 50 arcseconds a year.
+     */
+    frame: {
+        /**
+         * Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+         */
+        ayanamsa: string;
+        /**
+         * Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+         */
+        ayanamsaDegrees: number;
+    };
     /**
      * Array of planetary snapshots at each time interval
      */
     intervals: Array<{
         /**
-         * Date for this data point (YYYY-MM-DD). Adjusted to requested timezone.
+         * Date for this data point (YYYY-MM-DD), local time in the request timezone.
          */
         date: string;
         /**
-         * Time for this data point (HH:MM). Adjusted to requested timezone.
+         * Time for this data point (HH:MM, 24-hour), local time in the request timezone.
          */
         time: string;
         /**
-         * Full datetime for this data point. Adjusted to requested timezone.
+         * Full datetime for this data point (YYYY-MM-DDTHH:MM:SS, no offset suffix), local time in the request timezone.
          */
         datetime: string;
         /**
@@ -5880,7 +6032,7 @@ export type KpPlanetsIntervalResponse = {
         planets: {
             [key: string]: {
                 /**
-                 * Sidereal longitude in degrees (0-360) using KP ayanamsa. The primary coordinate for all KP sublord lookups.
+                 * Sidereal longitude in degrees (0-360), in the ayanamsa reported by frame. The primary coordinate for all KP sublord lookups.
                  */
                 longitude: number;
                 /**
@@ -5976,19 +6128,32 @@ export type KpHoraryResponse = {
      */
     ayanamsaType: string;
     /**
-     * Degrees subtracted from every tropical longitude to produce this chart. Compare it against your reference software before treating a placement difference as a disagreement.
+     * Degrees subtracted from every tropical longitude to produce this chart, the same value as frame.ayanamsaDegrees. Compare it against your reference software before treating a placement difference as a disagreement.
      */
     ayanamsaDegrees: number;
+    /**
+     * The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+     */
+    frame: {
+        /**
+         * Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+         */
+        ayanamsa: string;
+        /**
+         * Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+         */
+        ayanamsaDegrees: number;
+    };
     /**
      * The Ascendant the horary number produced. This is the ONLY part of the chart that comes from the number; everything else comes from the sky at the moment of the question.
      */
     ascendant: {
         /**
-         * Sidereal longitude of the horary Ascendant, taken as the MIDPOINT of the sub division the number names.
+         * Sidereal longitude of the horary Ascendant in the ayanamsa reported by frame, taken as the MIDPOINT of the sub division the number names.
          */
         longitude: number;
         /**
-         * Degrees into the sign, 0 to 30, which is what a chart displays.
+         * Degree within the zodiac sign (0-29.999).
          */
         degreeInSign: number;
         /**
@@ -6029,9 +6194,13 @@ export type KpHoraryResponse = {
          */
         house: number;
         /**
-         * Sidereal longitude of the cusp.
+         * Sidereal longitude of the cusp, in the ayanamsa reported by frame.
          */
         longitude: number;
+        /**
+         * Degree within the zodiac sign (0-29.999).
+         */
+        degree: number;
         /**
          * Zodiac sign (rashi) of this point.
          */
@@ -6062,9 +6231,13 @@ export type KpHoraryResponse = {
          */
         planet: string;
         /**
-         * Sidereal longitude at the moment of the question.
+         * Sidereal longitude at the moment of the question, in the ayanamsa reported by frame.
          */
         longitude: number;
+        /**
+         * Degree within the zodiac sign (0-29.999).
+         */
+        degree: number;
         /**
          * Placidus house the graha occupies in this horary chart, counted against the cusps above rather than by whole sign.
          */
@@ -6257,9 +6430,22 @@ export type KpDailyFinanceResponse = {
      */
     ayanamsa?: 'kp-newcomb' | 'kp-old' | 'lahiri' | 'raman';
     /**
-     * Degrees subtracted from the tropical longitudes, resolved at the birth date. One frame for the whole reading: cusps, significators, Vimshottari balance, ruling planets and Moon windows alike.
+     * Degrees subtracted from the tropical longitudes, resolved at the birth date. One frame for the whole reading: cusps, significators, Vimshottari balance, ruling planets and Moon windows alike. The same value as frame.ayanamsaDegrees.
      */
     ayanamsaDegrees: number;
+    /**
+     * The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+     */
+    frame: {
+        /**
+         * Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+         */
+        ayanamsa: string;
+        /**
+         * Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+         */
+        ayanamsaDegrees: number;
+    };
     houses: {
         /**
          * The gain houses this reading used, the request override or the convention.
@@ -6843,7 +7029,7 @@ export type UpagrahaResponse = {
          */
         name: string;
         /**
-         * Sidereal longitude in degrees (0 to 360). Used for house placement and aspect analysis.
+         * Sidereal longitude in degrees (0 to 360), in the frame reported by `frame`. Used for house placement and aspect analysis.
          */
         longitude: number;
         /**
@@ -6851,7 +7037,11 @@ export type UpagrahaResponse = {
          */
         rashi: string;
         /**
-         * Degree position within the occupied rashi (0 to 30).
+         * Degree within the rashi (0-29.999).
+         */
+        degreeInRashi: number;
+        /**
+         * Degree position within the occupied rashi (0 to 30). Same value as degreeInRashi.
          */
         degreeInSign: number;
         /**
@@ -6876,7 +7066,7 @@ export type UpagrahaResponse = {
          */
         name: string;
         /**
-         * Sidereal longitude in degrees (0 to 360). Used for house placement and aspect analysis.
+         * Sidereal longitude in degrees (0 to 360), in the frame reported by `frame`. Used for house placement and aspect analysis.
          */
         longitude: number;
         /**
@@ -6884,7 +7074,11 @@ export type UpagrahaResponse = {
          */
         rashi: string;
         /**
-         * Degree position within the occupied rashi (0 to 30).
+         * Degree within the rashi (0-29.999).
+         */
+        degreeInRashi: number;
+        /**
+         * Degree position within the occupied rashi (0 to 30). Same value as degreeInRashi.
          */
         degreeInSign: number;
         /**
@@ -7619,11 +7813,11 @@ export type BhavChalitResponse = {
      */
     houseSystem: string;
     /**
-     * Sidereal Lahiri Ascendant in degrees. The madhya of bhava 1.
+     * Sidereal Ascendant in degrees, in the frame reported by `frame`. The madhya of bhava 1.
      */
     ascendant: number;
     /**
-     * Sidereal Lahiri Midheaven in degrees. The madhya of bhava 10.
+     * Sidereal Midheaven in degrees, in the frame reported by `frame`. The madhya of bhava 10.
      */
     midheaven: number;
     /**
@@ -7668,7 +7862,7 @@ export type BhavChalitResponse = {
          */
         graha: string;
         /**
-         * Sidereal Lahiri longitude in degrees.
+         * Sidereal longitude in degrees (0-360), in the frame reported by `frame`.
          */
         longitude: number;
         /**
@@ -7676,7 +7870,11 @@ export type BhavChalitResponse = {
          */
         rashi: string;
         /**
-         * Bhava the graha falls in under the unequal Sripati cusps. This is the Bhav Chalit placement and the reason the chart exists.
+         * Degree within the rashi (0-29.999).
+         */
+        degreeInRashi: number;
+        /**
+         * Chalit house 1-12: the bhava the graha falls in under the unequal Sripati cusps, the same numbering as house on bhavas. This is the Bhav Chalit placement and the reason the chart exists; it can differ from rashiHouse, the whole-sign house the birth chart reports.
          */
         bhava: number;
         /**
@@ -7869,7 +8067,7 @@ export type BasicCard = {
      */
     number: number;
     /**
-     * URL to the tarot card artwork image in the Rider-Waite-Smith style.
+     * Card image from the original RoxyAPI deck: text-free Art Deco art above a title band, 600x1072 JPEG. Swap the extension for .png or .webp. Optional query parameters restyle the card: theme (a preset palette), primary and accent (brand hex colours, sent with the sig issued for that pair), font (title typeface), lang (title language), or deck=1909 for the classic 1909 deck.
      */
     imageUrl: string;
 };
@@ -7975,7 +8173,7 @@ export type Card = {
         spirituality?: string;
     };
     /**
-     * URL to the tarot card artwork image in the Rider-Waite-Smith style.
+     * Card image from the original RoxyAPI deck: text-free Art Deco art above a title band, 600x1072 JPEG. Swap the extension for .png or .webp. Optional query parameters restyle the card: theme (a preset palette), primary and accent (brand hex colours, sent with the sig issued for that pair), font (title typeface), lang (title language), or deck=1909 for the classic 1909 deck.
      */
     imageUrl: string;
 };
@@ -8038,7 +8236,7 @@ export type DrawnCard = {
      */
     spirituality?: string;
     /**
-     * URL to the tarot card artwork image.
+     * Card image from the original RoxyAPI deck: text-free Art Deco art above a title band, 600x1072 JPEG. Swap the extension for .png or .webp. Optional query parameters restyle the card: theme (a preset palette), primary and accent (brand hex colours, sent with the sig issued for that pair), font (title typeface), lang (title language), or deck=1909 for the classic 1909 deck.
      */
     imageUrl: string;
 };
@@ -10845,7 +11043,7 @@ export type PostAstrologyPlanetsMonthlyResponses = {
          */
         days: Array<{
             /**
-             * Date in YYYY-MM-DD format.
+             * UTC calendar date (YYYY-MM-DD). Positions are read at 12:00 UTC on it.
              */
             date: string;
             /**
@@ -11041,7 +11239,7 @@ export type GetAstrologyMoonPhaseCurrentResponses = {
      */
     200: {
         /**
-         * Date of this moon phase calculation (YYYY-MM-DD).
+         * Requested date (YYYY-MM-DD) in the request timezone; with `date` omitted, today in that timezone.
          */
         date: string;
         /**
@@ -11269,7 +11467,7 @@ export type GetAstrologyMoonPhaseUpcomingResponses = {
          */
         phases: Array<{
             /**
-             * Date of this moon phase transition (YYYY-MM-DD).
+             * UTC calendar date of this moon phase transition (YYYY-MM-DD), the day holding its exact instant.
              */
             date: string;
             /**
@@ -11449,7 +11647,7 @@ export type GetAstrologyMoonPhaseCalendarByYearByMonthResponses = {
          */
         calendar: Array<{
             /**
-             * Calendar date (YYYY-MM-DD).
+             * UTC calendar date (YYYY-MM-DD). A New, First Quarter, Full or Last Quarter Moon is named on the UTC day holding its exact instant.
              */
             date: string;
             /**
@@ -11713,6 +11911,10 @@ export type PostAstrologySynastryResponses = {
                  * Degree within the Ascendant sign (0-29.999).
                  */
                 degree: number;
+                /**
+                 * Tropical ecliptic longitude of the Ascendant in degrees (0-360), on the same scale as planets[].longitude, so it plots on the same wheel.
+                 */
+                longitude: number;
             };
             /**
              * Sun sign (zodiac sign) of this person. Core identity and ego expression. Always English, whatever the lang parameter says. Use sunSignLocalized for anything a reader sees.
@@ -11796,6 +11998,10 @@ export type PostAstrologySynastryResponses = {
                  * Degree within the Ascendant sign (0-29.999).
                  */
                 degree: number;
+                /**
+                 * Tropical ecliptic longitude of the Ascendant in degrees (0-360), on the same scale as planets[].longitude, so it plots on the same wheel.
+                 */
+                longitude: number;
             };
             /**
              * Sun sign (zodiac sign) of this person. Core identity and ego expression. Always English, whatever the lang parameter says. Use sunSignLocalized for anything a reader sees.
@@ -12517,7 +12723,7 @@ export type PostAstrologyAspectsMonthlyResponses = {
              */
             time: string;
             /**
-             * Combined timestamp of closest approach, in the requested timezone.
+             * Combined timestamp of closest approach, in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
              */
             datetime: string;
             /**
@@ -13031,6 +13237,10 @@ export type PostAstrologyTransitsMonthlyResponses = {
              */
             signLocalized?: string;
             /**
+             * Degree within the zodiac sign (0-29.999).
+             */
+            degree: number;
+            /**
              * Tropical ecliptic longitude in degrees at 00:00 UTC on the first of the month.
              */
             longitude: number;
@@ -13072,7 +13282,7 @@ export type PostAstrologyTransitsMonthlyResponses = {
              */
             time: string;
             /**
-             * Combined ingress timestamp in the requested timezone.
+             * Combined ingress timestamp in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
              */
             datetime: string;
             /**
@@ -13281,7 +13491,7 @@ export type PostAstrologyTransitAspectsResponses = {
      */
     200: {
         /**
-         * Date and time of the transit calculation.
+         * Date and time of the transit calculation (YYYY-MM-DD HH:MM:SS), on the clock of the natal chart timezone at the transit date.
          */
         transitDate: string;
         /**
@@ -13828,7 +14038,7 @@ export type PostAstrologyParallelsMonthlyResponses = {
              */
             time: string;
             /**
-             * Combined timestamp of closest approach, in the requested timezone.
+             * Combined timestamp of closest approach, in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
              */
             datetime: string;
             /**
@@ -14032,7 +14242,7 @@ export type PostAstrologyEclipticCrossingsResponses = {
              */
             time: string;
             /**
-             * Combined crossing timestamp in the requested timezone.
+             * Combined crossing timestamp in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
              */
             datetime: string;
             /**
@@ -14043,6 +14253,10 @@ export type PostAstrologyEclipticCrossingsResponses = {
              * Tropical sign the body occupies at the crossing. Canonical English.
              */
             sign: string;
+            /**
+             * Degree within the zodiac sign (0-29.999).
+             */
+            degree: number;
             /**
              * Sign in the requested language. Present only when lang is supplied.
              */
@@ -15571,7 +15785,7 @@ export type PostAstrologyCompatibilityScoreResponses = {
                  */
                 sun: {
                     /**
-                     * Zodiac sign this planet occupies in the tropical zodiac.
+                     * Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
                      */
                     sign: string;
                     /**
@@ -15584,7 +15798,7 @@ export type PostAstrologyCompatibilityScoreResponses = {
                  */
                 moon: {
                     /**
-                     * Zodiac sign this planet occupies in the tropical zodiac.
+                     * Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
                      */
                     sign: string;
                     /**
@@ -15597,7 +15811,7 @@ export type PostAstrologyCompatibilityScoreResponses = {
                  */
                 venus: {
                     /**
-                     * Zodiac sign this planet occupies in the tropical zodiac.
+                     * Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
                      */
                     sign: string;
                     /**
@@ -15610,7 +15824,7 @@ export type PostAstrologyCompatibilityScoreResponses = {
                  */
                 mars: {
                     /**
-                     * Zodiac sign this planet occupies in the tropical zodiac.
+                     * Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
                      */
                     sign: string;
                     /**
@@ -15628,7 +15842,7 @@ export type PostAstrologyCompatibilityScoreResponses = {
                  */
                 sun: {
                     /**
-                     * Zodiac sign this planet occupies in the tropical zodiac.
+                     * Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
                      */
                     sign: string;
                     /**
@@ -15641,7 +15855,7 @@ export type PostAstrologyCompatibilityScoreResponses = {
                  */
                 moon: {
                     /**
-                     * Zodiac sign this planet occupies in the tropical zodiac.
+                     * Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
                      */
                     sign: string;
                     /**
@@ -15654,7 +15868,7 @@ export type PostAstrologyCompatibilityScoreResponses = {
                  */
                 venus: {
                     /**
-                     * Zodiac sign this planet occupies in the tropical zodiac.
+                     * Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
                      */
                     sign: string;
                     /**
@@ -15667,7 +15881,7 @@ export type PostAstrologyCompatibilityScoreResponses = {
                  */
                 mars: {
                     /**
-                     * Zodiac sign this planet occupies in the tropical zodiac.
+                     * Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
                      */
                     sign: string;
                     /**
@@ -20485,6 +20699,19 @@ export type PostVedicAstrologyPlanetaryPositionsMonthlyResponses = {
      */
     200: {
         /**
+         * The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+         */
+        frame: {
+            /**
+             * Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+             */
+            ayanamsa: string;
+            /**
+             * Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at noon UTC on the first day of the month; each day subtracts Lahiri read at its own noon, which moves about 4 arcseconds across a month. Subtract it back to recover the tropical positions.
+             */
+            ayanamsaDegrees: number;
+        };
+        /**
          * Year of the ephemeris. Echoes the year that was requested, or the current UTC year when it was omitted.
          */
         year: number;
@@ -20501,7 +20728,7 @@ export type PostVedicAstrologyPlanetaryPositionsMonthlyResponses = {
              */
             date: string;
             /**
-             * Sidereal positions of all 9 Vedic planets on this date at noon UTC.
+             * Positions of all 9 Vedic planets on this date at noon UTC, in the frame reported by `frame`.
              */
             positions: Array<{
                 /**
@@ -20509,11 +20736,11 @@ export type PostVedicAstrologyPlanetaryPositionsMonthlyResponses = {
                  */
                 planet: string;
                 /**
-                 * Planet name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat planet exactly. Rahu and Ketu are rendered as the lunar nodes they are, so Spanish returns Nodo Norte and Nodo Sur while Hindi returns their Sanskrit names.
+                 * Planet name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat planet exactly. Rahu and Ketu keep their Jyotish names, written in the script of the language, so Spanish returns Rahu and Ketu while Hindi returns राहु and केतु.
                  */
                 planetLocalized?: string;
                 /**
-                 * Sidereal ecliptic longitude in degrees (0-360) using Lahiri ayanamsa.
+                 * Ecliptic longitude in degrees (0-360), in the frame reported by `frame`: Lahiri sidereal by default, tropical when coordinateSystem is tropical.
                  */
                 longitude: number;
                 /**
@@ -20760,6 +20987,19 @@ export type PostVedicAstrologyDashaCurrentResponses = {
          */
         ayanamsaType: 'kp-newcomb' | 'kp-old' | 'lahiri' | 'raman' | 'custom';
         /**
+         * The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+         */
+        frame: {
+            /**
+             * Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+             */
+            ayanamsa: string;
+            /**
+             * Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+             */
+            ayanamsaDegrees: number;
+        };
+        /**
          * Mahadasha (major planetary period) in the 120-year Vimshottari dasha cycle. Start and end dates are determined by Moon nakshatra at birth.
          */
         mahadasha: {
@@ -20792,7 +21032,7 @@ export type PostVedicAstrologyDashaCurrentResponses = {
              */
             significators?: {
                 /**
-                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
                  */
                 house: number;
                 /**
@@ -20884,7 +21124,7 @@ export type PostVedicAstrologyDashaCurrentResponses = {
              */
             significators?: {
                 /**
-                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
                  */
                 house: number;
                 /**
@@ -20980,7 +21220,7 @@ export type PostVedicAstrologyDashaCurrentResponses = {
              */
             significators?: {
                 /**
-                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
                  */
                 house: number;
                 /**
@@ -21080,7 +21320,7 @@ export type PostVedicAstrologyDashaCurrentResponses = {
              */
             significators?: {
                 /**
-                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
                  */
                 house: number;
                 /**
@@ -21184,7 +21424,7 @@ export type PostVedicAstrologyDashaCurrentResponses = {
              */
             significators?: {
                 /**
-                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
                  */
                 house: number;
                 /**
@@ -21612,6 +21852,19 @@ export type PostVedicAstrologyDashaMajorResponses = {
          */
         ayanamsaType: 'kp-newcomb' | 'kp-old' | 'lahiri' | 'raman' | 'custom';
         /**
+         * The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+         */
+        frame: {
+            /**
+             * Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+             */
+            ayanamsa: string;
+            /**
+             * Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+             */
+            ayanamsaDegrees: number;
+        };
+        /**
          * Remaining balance of the first Mahadasha at birth. Based on Moon degree within the birth nakshatra. partial dasha already elapsed before birth.
          */
         birthDashaBalance: {
@@ -21665,7 +21918,7 @@ export type PostVedicAstrologyDashaMajorResponses = {
              */
             significators?: {
                 /**
-                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
                  */
                 house: number;
                 /**
@@ -21947,6 +22200,19 @@ export type PostVedicAstrologyDashaSubByMahadashaResponses = {
          */
         ayanamsaType: 'kp-newcomb' | 'kp-old' | 'lahiri' | 'raman' | 'custom';
         /**
+         * The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+         */
+        frame: {
+            /**
+             * Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+             */
+            ayanamsa: string;
+            /**
+             * Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+             */
+            ayanamsaDegrees: number;
+        };
+        /**
          * Full details of the parent Mahadasha including start/end dates and duration.
          */
         mahadashaPeriod: {
@@ -21979,7 +22245,7 @@ export type PostVedicAstrologyDashaSubByMahadashaResponses = {
              */
             significators?: {
                 /**
-                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
                  */
                 house: number;
                 /**
@@ -22071,7 +22337,7 @@ export type PostVedicAstrologyDashaSubByMahadashaResponses = {
              */
             significators?: {
                 /**
-                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
                  */
                 house: number;
                 /**
@@ -22361,6 +22627,19 @@ export type PostVedicAstrologyDashaSubByMahadashaByAntardashaResponses = {
          */
         ayanamsaType: 'kp-newcomb' | 'kp-old' | 'lahiri' | 'raman' | 'custom';
         /**
+         * The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+         */
+        frame: {
+            /**
+             * Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+             */
+            ayanamsa: string;
+            /**
+             * Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+             */
+            ayanamsaDegrees: number;
+        };
+        /**
          * Full details of the parent Antardasha including start/end dates and duration.
          */
         antardashaPeriod: {
@@ -22393,7 +22672,7 @@ export type PostVedicAstrologyDashaSubByMahadashaByAntardashaResponses = {
              */
             significators?: {
                 /**
-                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
                  */
                 house: number;
                 /**
@@ -22489,7 +22768,7 @@ export type PostVedicAstrologyDashaSubByMahadashaByAntardashaResponses = {
              */
             significators?: {
                 /**
-                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
                  */
                 house: number;
                 /**
@@ -22791,6 +23070,19 @@ export type PostVedicAstrologyDashaSubByMahadashaByAntardashaByPratyantardashaRe
          */
         ayanamsaType: 'kp-newcomb' | 'kp-old' | 'lahiri' | 'raman' | 'custom';
         /**
+         * The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+         */
+        frame: {
+            /**
+             * Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+             */
+            ayanamsa: string;
+            /**
+             * Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+             */
+            ayanamsaDegrees: number;
+        };
+        /**
          * Full details of the parent Pratyantardasha including start/end dates and duration.
          */
         pratyantardashaPeriod: {
@@ -22823,7 +23115,7 @@ export type PostVedicAstrologyDashaSubByMahadashaByAntardashaByPratyantardashaRe
              */
             significators?: {
                 /**
-                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
                  */
                 house: number;
                 /**
@@ -22923,7 +23215,7 @@ export type PostVedicAstrologyDashaSubByMahadashaByAntardashaByPratyantardashaRe
              */
             significators?: {
                 /**
-                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
                  */
                 house: number;
                 /**
@@ -23237,6 +23529,19 @@ export type PostVedicAstrologyDashaSubByMahadashaByAntardashaByPratyantardashaBy
          */
         ayanamsaType: 'kp-newcomb' | 'kp-old' | 'lahiri' | 'raman' | 'custom';
         /**
+         * The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+         */
+        frame: {
+            /**
+             * Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+             */
+            ayanamsa: string;
+            /**
+             * Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+             */
+            ayanamsaDegrees: number;
+        };
+        /**
          * Full details of the parent Sookshma dasha including start/end dates and duration.
          */
         sookshmaPeriod: {
@@ -23269,7 +23574,7 @@ export type PostVedicAstrologyDashaSubByMahadashaByAntardashaByPratyantardashaBy
              */
             significators?: {
                 /**
-                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
                  */
                 house: number;
                 /**
@@ -23373,7 +23678,7 @@ export type PostVedicAstrologyDashaSubByMahadashaByAntardashaByPratyantardashaBy
              */
             significators?: {
                 /**
-                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+                 * House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
                  */
                 house: number;
                 /**
@@ -23857,6 +24162,10 @@ export type PostVedicAstrologyDailyResponses = {
              * Rashi this graha is transiting on the day being read. Always English.
              */
             sign: string;
+            /**
+             * Degree within the zodiac sign (0-29.999).
+             */
+            degree: number;
             /**
              * Sidereal longitude of the transiting graha in degrees, 0 to 360, Lahiri frame.
              */
@@ -28344,11 +28653,24 @@ export type PostVedicAstrologyAspectsResponses = {
      */
     200: {
         /**
+         * The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+         */
+        frame: {
+            /**
+             * Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+             */
+            ayanamsa: string;
+            /**
+             * Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the chart time. Subtract it back to recover the tropical positions.
+             */
+            ayanamsaDegrees: number;
+        };
+        /**
          * Chart time the aspects were calculated for, echoed back as the local wall clock of the request (ISO 8601, no offset). This is the `date` and `time` you sent, NOT a UTC instant: hold them fixed and vary `timezone` and every longitude moves while this field does not. Combine it with the `timezone` you sent to recover the absolute moment.
          */
         datetime: string;
         /**
-         * Sidereal positions of all 9 planets at the given time.
+         * Positions of all 9 planets at the given time, in the frame reported by `frame`.
          */
         planets: Array<{
             /**
@@ -28356,13 +28678,17 @@ export type PostVedicAstrologyAspectsResponses = {
              */
             name: string;
             /**
-             * Sidereal longitude in degrees (0-360).
+             * Longitude in degrees (0-360), in the frame reported by `frame`.
              */
             longitude: number;
             /**
              * Vedic zodiac sign (rashi) the planet occupies.
              */
             sign: string;
+            /**
+             * Degree within the zodiac sign (0-29.999).
+             */
+            degree: number;
         }>;
         /**
          * Complete list of all Vedic aspects (drishti) between planets. Includes full (7th) and special aspects (Mars 4th/8th, Jupiter 5th/9th, Saturn 3rd/10th).
@@ -28596,6 +28922,19 @@ export type PostVedicAstrologyAspectsMonthlyResponses = {
      */
     200: {
         /**
+         * The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+         */
+        frame: {
+            /**
+             * Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+             */
+            ayanamsa: string;
+            /**
+             * Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the start of the month (day 1, 00:00 UTC); each event subtracts Lahiri read at its own instant, which moves about 4 arcseconds across a month. Subtract it back to recover the tropical positions.
+             */
+            ayanamsaDegrees: number;
+        };
+        /**
          * Year of the aspect analysis. Echoes the year that was requested, or the current UTC year when it was omitted.
          */
         year: number;
@@ -28652,11 +28991,11 @@ export type PostVedicAstrologyAspectsMonthlyResponses = {
              */
             distance: number;
             /**
-             * Sidereal longitude of the first planet at time of aspect (Lahiri ayanamsa).
+             * Longitude of the first planet at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
              */
             planet1Longitude: number;
             /**
-             * Sidereal longitude of the second planet at time of aspect.
+             * Longitude of the second planet at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
              */
             planet2Longitude: number;
         }>;
@@ -28824,6 +29163,19 @@ export type PostVedicAstrologyAspectsLunarResponses = {
      */
     200: {
         /**
+         * The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+         */
+        frame: {
+            /**
+             * Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+             */
+            ayanamsa: string;
+            /**
+             * Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the start of the month (day 1, 00:00 UTC); each event subtracts Lahiri read at its own instant, which moves about 4 arcseconds across a month. Subtract it back to recover the tropical positions.
+             */
+            ayanamsaDegrees: number;
+        };
+        /**
          * Year of the lunar aspect analysis. Echoes the year that was requested, or the current UTC year when it was omitted.
          */
         year: number;
@@ -28872,11 +29224,11 @@ export type PostVedicAstrologyAspectsLunarResponses = {
              */
             distance: number;
             /**
-             * Sidereal longitude of the Moon at the time of aspect (Lahiri ayanamsa).
+             * Longitude of the Moon at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
              */
             moonLongitude: number;
             /**
-             * Sidereal longitude of the aspected planet at the time of aspect.
+             * Longitude of the aspected planet at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
              */
             planetLongitude: number;
         }>;
@@ -29059,11 +29411,11 @@ export type PostVedicAstrologyTransitResponses = {
          */
         frame: {
             /**
-             * Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+             * Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
              */
             ayanamsa: string;
             /**
-             * Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+             * Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the birth instant; the transit positions use the same named frame resolved at their own instant. Subtract it back to recover the tropical positions.
              */
             ayanamsaDegrees: number;
         };
@@ -29084,13 +29436,17 @@ export type PostVedicAstrologyTransitResponses = {
              */
             name: string;
             /**
-             * Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+             * Natal longitude in degrees (0-360), in the frame reported by `frame`.
              */
             longitude: number;
             /**
              * Vedic zodiac sign (rashi) the planet occupies in the birth chart.
              */
             sign: string;
+            /**
+             * Degree within the zodiac sign (0-29.999).
+             */
+            degree: number;
             /**
              * Bhava (house) number 1-12, counted whole-sign from the Lagna (house 1 is the Lagna rashi).
              */
@@ -29105,13 +29461,17 @@ export type PostVedicAstrologyTransitResponses = {
              */
             name: string;
             /**
-             * Current sidereal longitude of the transiting planet.
+             * Longitude of the transiting planet at the transit datetime, in degrees (0-360), in the frame reported by `frame`.
              */
             longitude: number;
             /**
              * Current zodiac sign of the transiting planet.
              */
             sign: string;
+            /**
+             * Degree within the zodiac sign (0-29.999).
+             */
+            degree: number;
             /**
              * Which natal house (whole-sign bhava counted from the Lagna) this graha is currently transiting through. This is the Lagna reading of the transit, which is what a transit chart drawn over the birth chart shows. For the house classical Gochara is judged from, read houseFromMoon instead.
              */
@@ -29381,6 +29741,19 @@ export type PostVedicAstrologyTransitMonthlyResponses = {
      */
     200: {
         /**
+         * The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+         */
+        frame: {
+            /**
+             * Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+             */
+            ayanamsa: string;
+            /**
+             * Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the start of the month (day 1, 00:00 UTC), the instant of startingPositions; each sign change is found in Lahiri read at its own instant. Subtract it back to recover the tropical positions.
+             */
+            ayanamsaDegrees: number;
+        };
+        /**
          * Year of the monthly transit analysis. Echoes the year that was requested, or the current UTC year when it was omitted.
          */
         year: number;
@@ -29413,7 +29786,11 @@ export type PostVedicAstrologyTransitMonthlyResponses = {
              */
             signLocalized?: string;
             /**
-             * Sidereal longitude at the start of the month.
+             * Degree within the zodiac sign at the start of the month (0-29.999).
+             */
+            degree: number;
+            /**
+             * Longitude at the start of the month in degrees (0-360), in the frame reported by `frame`.
              */
             longitude: number;
         }>;
@@ -30054,6 +30431,19 @@ export type PostVedicAstrologyEclipticCrossingsResponses = {
      */
     200: {
         /**
+         * The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+         */
+        frame: {
+            /**
+             * Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+             */
+            ayanamsa: string;
+            /**
+             * Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at 00:00 UTC on 1 January of the year; each crossing subtracts Lahiri read at its own instant, which moves about 50 arcseconds across a year. Subtract it back to recover the tropical positions.
+             */
+            ayanamsaDegrees: number;
+        };
+        /**
          * Year scanned for ecliptic crossings.
          */
         year: number;
@@ -30090,7 +30480,7 @@ export type PostVedicAstrologyEclipticCrossingsResponses = {
              */
             direction: 'ascending' | 'descending';
             /**
-             * Longitude of the planet at the moment of crossing, in the requested coordinateSystem: sidereal (Lahiri ayanamsa) by default, tropical when asked.
+             * Longitude of the planet at the moment of crossing, in degrees (0-360), in the frame reported by `frame`: sidereal (Lahiri ayanamsa) by default, tropical when coordinateSystem asks for it.
              */
             longitude: number;
             /**
@@ -30101,6 +30491,10 @@ export type PostVedicAstrologyEclipticCrossingsResponses = {
              * Zodiac sign name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat sign exactly.
              */
             signLocalized?: string;
+            /**
+             * Degree within the zodiac sign at the crossing (0-29.999).
+             */
+            degree: number;
         }>;
     };
 };
@@ -62876,7 +63270,7 @@ export type PostTarotYesNoData = {
          */
         question?: string;
         /**
-         * Optional seed for reproducible results. Same seed + same question = same answer. Useful for testing, sharing readings, or ensuring consistency. Omit for random draws each time.
+         * Optional seed for reproducible results. The same seed always draws the same card, whatever the question, so build it from your user and the question (for example `user-42:` plus a hash of the question) to give each question one answer. Useful for testing, sharing readings, or ensuring consistency. Omit for random draws each time.
          */
         seed?: string;
     };
@@ -63065,7 +63459,7 @@ export type PostTarotYesNoResponses = {
              */
             keywords: Array<string>;
             /**
-             * URL to the tarot card artwork image.
+             * Card image from the original RoxyAPI deck: text-free Art Deco art above a title band, 600x1072 JPEG. Swap the extension for .png or .webp. Optional query parameters restyle the card: theme (a preset palette), primary and accent (brand hex colours, sent with the sig issued for that pair), font (title typeface), lang (title language), or deck=1909 for the classic 1909 deck.
              */
             imageUrl: string;
         };
@@ -70871,7 +71265,7 @@ export type GetCrystalsSearchData = {
          */
         lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru' | 'zh-Hans' | 'zh-Hant';
         /**
-         * Search query (2-50 characters). Matches against crystal names, keywords, descriptions, and meaning fields. Case-insensitive partial matching.
+         * Search query (2-50 characters). Matches words and word beginnings in crystal names, keywords, descriptions, and meaning fields, case and accent insensitive, with typos forgiven. Name matches rank first.
          */
         q: string;
         /**
@@ -72561,7 +72955,7 @@ export type GetDreamsSymbolsResponses = {
          */
         offset: number;
         /**
-         * Dream symbols for the current page, in alphabetical order by name. With q, symbols whose name starts with the query come first, then names containing it, then symbols whose meaning mentions it, each group alphabetical. Use /symbols/{id} to get full interpretation.
+         * Dream symbols for the current page, in alphabetical order by name. With q, the best matches come first: a name equal to the query, then names starting with it, then names containing its words, then symbols whose meaning mentions them, ties alphabetical. Typos and run-together words are forgiven. Use /symbols/{id} to get full interpretation.
          */
         symbols: Array<BasicDreamSymbol>;
     };
