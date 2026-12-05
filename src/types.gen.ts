@@ -4468,7 +4468,7 @@ export type ManglikResponse = {
      */
     description: string;
     /**
-     * Classical cancellation factors that reduce Manglik dosha severity (own sign, exaltation, benefic aspects)
+     * Classical mitigating factors present in the chart (Mars in own sign or exalted); severity keeps its house grade
      */
     exceptions?: Array<string>;
     /**
@@ -4548,11 +4548,11 @@ export type KalsarpaResponse = {
      */
     present: boolean;
     /**
-     * Kalsarpa dosha intensity based on Rahu-Ketu house positions
+     * Kalsarpa dosha intensity; every present Kalsarpa reads Moderate
      */
     severity?: 'Mild' | 'Moderate' | 'Severe';
     /**
-     * One of 12 Kalsarpa types based on Rahu house position (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag)
+     * One of 12 Kalsarpa types named by the house Rahu occupies from the Lagna (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag)
      */
     type?: string;
     /**
@@ -4576,7 +4576,7 @@ export type KalsarpaResponse = {
          */
         career: string;
         /**
-         * Physical and mental health implications
+         * Classical counsel on routine and care
          */
         health: string;
         /**
@@ -24759,7 +24759,7 @@ export type PostVedicAstrologyPanchangBasicResponses = {
              */
             symbol?: string;
             /**
-             * Personality traits and behavioral tendencies when the Moon occupies this nakshatra. Useful for daily panchang readings.
+             * What the Moon nakshatra makes of the day, as classical muhurta practice reads it: the day meaning for daily panchang readings, never a birth trait.
              */
             characteristics?: string;
         };
@@ -24776,7 +24776,7 @@ export type PostVedicAstrologyPanchangBasicResponses = {
              */
             name: string;
             /**
-             * Characteristics and auspiciousness of this yoga for activity planning.
+             * What this nitya yoga makes of the day, as classical muhurta practice reads it, including any hours it holds beginnings back.
              */
             characteristics?: string;
         };
@@ -24797,7 +24797,7 @@ export type PostVedicAstrologyPanchangBasicResponses = {
              */
             type?: string;
             /**
-             * Activity suitability and characteristics of this karana for muhurta selection.
+             * What this karana (half of the tithi) makes of the day, as classical muhurta practice reads it.
              */
             characteristics?: string;
         };
@@ -24973,6 +24973,19 @@ export type PostVedicAstrologyPanchangDetailedResponses = {
      */
     200: {
         /**
+         * Daily panchang interpretation
+         */
+        interpretation: {
+            /**
+             * The day theme in one line, from the tithi.
+             */
+            summary: string;
+            /**
+             * The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close.
+             */
+            detailed: string;
+        };
+        /**
          * Date for which panchang is calculated.
          */
         date: string;
@@ -25135,7 +25148,7 @@ export type PostVedicAstrologyPanchangDetailedResponses = {
              */
             symbol?: string;
             /**
-             * Personality traits and behavioral tendencies when the Moon occupies this nakshatra. Useful for daily panchang readings.
+             * What the Moon nakshatra makes of the day, as classical muhurta practice reads it: the day meaning for daily panchang readings, never a birth trait.
              */
             characteristics?: string;
         };
@@ -25152,7 +25165,7 @@ export type PostVedicAstrologyPanchangDetailedResponses = {
              */
             name: string;
             /**
-             * Characteristics and auspiciousness of this yoga for activity planning.
+             * What this nitya yoga makes of the day, as classical muhurta practice reads it, including any hours it holds beginnings back.
              */
             characteristics?: string;
         };
@@ -25173,7 +25186,7 @@ export type PostVedicAstrologyPanchangDetailedResponses = {
              */
             type?: string;
             /**
-             * Activity suitability and characteristics of this karana for muhurta selection.
+             * What this karana (half of the tithi) makes of the day, as classical muhurta practice reads it.
              */
             characteristics?: string;
         };
