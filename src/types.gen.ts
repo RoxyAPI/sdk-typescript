@@ -1077,7 +1077,7 @@ export type TransitsRequest = {
      */
     natalChart?: {
         /**
-         * Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days) may answer the same 400 for a date within a few days of either end.
+         * Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days, the stay of a planet in its sign) may answer the same 400 for a date near either end.
          */
         date: string;
         /**
@@ -2142,7 +2142,7 @@ export type ProgressionsResponse = {
          */
         isRetrograde: boolean;
         /**
-         * Plain language meaning of this progressed body in its sign, suitable for chart reports and AI agents. Localized to the requested language.
+         * Reading of this progressed body in its sign for the target date, in the requested language: what the placement emphasizes, then when they hold whether it left its natal sign or went back into the one before it, whether it turned retrograde or direct since birth, and the natal house area it works through (Sun to Mars).
          */
         interpretation: string;
     }>;
@@ -2189,7 +2189,7 @@ export type ProgressionsResponse = {
         degree: number;
     };
     /**
-     * Short overview of the progressed chart led by the progressed Sun and Moon. Localized to the requested language.
+     * The whole progressed reading for the target date, in the requested language: the progressed Sun and Moon signs, the progressed lunation phase (eight phases of the Sun to Moon angle), the bodies that changed sign since birth, the month the progressed Moon next changes sign, and one invitation.
      */
     summary: string;
 };
@@ -2264,7 +2264,7 @@ export type SolarArcResponse = {
      */
     solarArc: number;
     /**
-     * Short overview of the directed chart for previews and report intros. Localized to the requested language.
+     * The whole solar arc reading for the target date, in the requested language: the arc, up to two directed points within one degree of a conjunction, opposition or square to a natal point (about a year of timing), and one invitation.
      */
     summary: string;
     /**
@@ -2296,7 +2296,7 @@ export type SolarArcResponse = {
          */
         degree: number;
         /**
-         * Plain language meaning of this directed point, suitable for chart reports and AI agents. Localized to the requested language.
+         * Reading of this directed point in its sign for the target date, in the requested language, and the natal point it meets when it forms one of the contacts the summary names.
          */
         interpretation: string;
     }>;
@@ -4464,7 +4464,7 @@ export type ManglikResponse = {
      */
     severity?: 'Mild' | 'Moderate' | 'Severe';
     /**
-     * Human-readable Manglik dosha analysis with Mars house placement
+     * The Manglik reading, present or absent: Mars, its house and grade named once, then what tradition reads in that house, written for this birth
      */
     description: string;
     /**
@@ -4472,7 +4472,7 @@ export type ManglikResponse = {
      */
     exceptions?: Array<string>;
     /**
-     * Traditional Vedic remedies for Manglik dosha mitigation based on severity level
+     * Practices tradition names for Manglik dosha, one sentence each: 4 for Mild, 5 for Moderate and Severe
      */
     remedies?: Array<string>;
     /**
@@ -4480,19 +4480,19 @@ export type ManglikResponse = {
      */
     effects?: {
         /**
-         * Impact of Manglik dosha on marriage and marital harmony
+         * How tradition reads married life with Mars in this house, one sentence
          */
         marriage: string;
         /**
-         * Influence on temperament and behavioral traits
+         * The temperament this Mars house brings, one sentence
          */
         personality: string;
         /**
-         * Age-related intensity and Mars maturity effects
+         * The traditional easing at age 28, read for this house: ahead of you before the 28th birthday, already applying from it, one sentence
          */
         timing: string;
         /**
-         * Impact on interpersonal and spousal relationships
+         * How this Mars house shows with friends, family and colleagues, one sentence
          */
         relationships: string;
     };
@@ -4556,11 +4556,11 @@ export type KalsarpaResponse = {
      */
     type?: string;
     /**
-     * Human-readable Kalsarpa dosha analysis with Rahu-Ketu axis details
+     * The Kalsarpa reading: when present, the type and the Rahu and Ketu houses named once, then the axis read for this birth; when absent, the planets outside the arc named
      */
     description: string;
     /**
-     * Traditional Vedic remedies for Kalsarpa dosha including puja, mantras, and spiritual practices
+     * Eight practices tradition names for Kalsarpa dosha, one sentence each: mantras, Shiva worship, Nag Panchami, temple puja and giving
      */
     remedies?: Array<string>;
     /**
@@ -4568,27 +4568,27 @@ export type KalsarpaResponse = {
      */
     effects?: {
         /**
-         * When Kalsarpa effects are most active in Vimshottari dasha
+         * When tradition reads the pattern as most active in the Vimshottari dasha sequence
          */
         duration: string;
         /**
-         * Impact on professional growth and career progress
+         * Work that suits the axis of this Kalsarpa type, read from the house of Rahu
          */
         career: string;
         /**
-         * Classical counsel on routine and care
+         * What tradition advises attending to: routine, rest and pace
          */
         health: string;
         /**
-         * Impact on family bonds and personal relationships
+         * How the axis of this Kalsarpa type shows in close bonds
          */
         relationships: string;
         /**
-         * Psychological and emotional effects
+         * The inner life of this axis
          */
         mindset: string;
         /**
-         * Potential spiritual and personal growth benefits
+         * The strength tradition credits to this Kalsarpa type
          */
         positive: string;
     };
@@ -4652,11 +4652,11 @@ export type SadhesatiResponse = {
      */
     type?: string;
     /**
-     * Human-readable Sadhesati analysis with current Saturn transit phase relative to natal Moon
+     * The Sade Sati reading: the phase and natal Moon sign named once, then the phase and the Moon sign read for this birth; when absent, the sign Saturn holds counted from the Moon
      */
     description: string;
     /**
-     * Traditional Vedic remedies for Shani Sade Sati including Shani mantras, donations, and worship
+     * Eight practices tradition names for Shani Sade Sati, one sentence each: Shani mantras and hymns, giving, service and steady routine
      */
     remedies?: Array<string>;
     /**
@@ -4664,7 +4664,7 @@ export type SadhesatiResponse = {
      */
     effects?: {
         /**
-         * Overall impact of Saturn transit during Sade Sati period
+         * How the natal Moon sign meets the whole Sade Sati period, one sentence
          */
         general: string;
         /**
@@ -8655,6 +8655,10 @@ export type NatalReportRequest = {
      * Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
      */
     readings?: boolean;
+    /**
+     * The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
+     */
+    saveToken?: string;
 };
 
 export type SynastryReportRequest = {
@@ -8785,6 +8789,10 @@ export type SynastryReportRequest = {
      * Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
      */
     readings?: boolean;
+    /**
+     * The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
+     */
+    saveToken?: string;
 };
 
 export type KundliReportRequest = {
@@ -8879,6 +8887,10 @@ export type KundliReportRequest = {
      * Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
      */
     readings?: boolean;
+    /**
+     * The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
+     */
+    saveToken?: string;
 };
 
 export type MatchmakingReportRequest = {
@@ -9003,6 +9015,10 @@ export type MatchmakingReportRequest = {
      * Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
      */
     readings?: boolean;
+    /**
+     * The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
+     */
+    saveToken?: string;
 };
 
 export type YearlyForecastReportRequest = {
@@ -9097,6 +9113,10 @@ export type YearlyForecastReportRequest = {
      * Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
      */
     readings?: boolean;
+    /**
+     * The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
+     */
+    saveToken?: string;
 };
 
 export type HumanDesignReportRequest = {
@@ -9187,6 +9207,10 @@ export type HumanDesignReportRequest = {
      * Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
      */
     readings?: boolean;
+    /**
+     * The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
+     */
+    saveToken?: string;
 };
 
 export type BaziReportRequest = {
@@ -9293,6 +9317,10 @@ export type BaziReportRequest = {
      * Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
      */
     readings?: boolean;
+    /**
+     * The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
+     */
+    saveToken?: string;
 };
 
 export type NumerologyReportRequest = {
@@ -9383,6 +9411,10 @@ export type NumerologyReportRequest = {
      * Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
      */
     readings?: boolean;
+    /**
+     * The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
+     */
+    saveToken?: string;
 };
 
 export type TarotReportRequest = {
@@ -9461,6 +9493,10 @@ export type TarotReportRequest = {
      * Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
      */
     readings?: boolean;
+    /**
+     * The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
+     */
+    saveToken?: string;
 };
 
 export type GetLanguagesFieldLabelsData = {
@@ -24817,7 +24853,7 @@ export type PostVedicAstrologyPanchangBasicResponse = PostVedicAstrologyPanchang
 export type PostVedicAstrologyPanchangDetailedData = {
     body?: {
         /**
-         * Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days) may answer the same 400 for a date within a few days of either end.
+         * Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days, the stay of a planet in its sign) may answer the same 400 for a date near either end.
          */
         date: string;
         /**
@@ -25530,7 +25566,7 @@ export type PostVedicAstrologyPanchangDetailedResponse = PostVedicAstrologyPanch
 export type PostVedicAstrologyPanchangChoghadiyaData = {
     body?: {
         /**
-         * Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days) may answer the same 400 for a date within a few days of either end.
+         * Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days, the stay of a planet in its sign) may answer the same 400 for a date near either end.
          */
         date: string;
         /**
@@ -25742,7 +25778,7 @@ export type PostVedicAstrologyPanchangChoghadiyaResponse = PostVedicAstrologyPan
 export type PostVedicAstrologyPanchangHoraData = {
     body?: {
         /**
-         * Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days) may answer the same 400 for a date within a few days of either end.
+         * Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days, the stay of a planet in its sign) may answer the same 400 for a date near either end.
          */
         date: string;
         /**
@@ -29286,7 +29322,12 @@ export type PostVedicAstrologyTransitData = {
         coordinateSystem?: 'sidereal' | 'tropical';
     };
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * Response language (BCP 47). Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en. Coverage varies by domain, and a field with no translation in the requested language returns English.
+         */
+        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru' | 'zh-Hans' | 'zh-Hant';
+    };
     url: '/vedic-astrology/transit';
 };
 
@@ -29562,6 +29603,10 @@ export type PostVedicAstrologyTransitResponses = {
             };
         }>;
         /**
+         * The whole gochara reading for this date, counted from the natal Moon sign (Janma Rashi) as classical transit reading counts it: which slow grahas support and which strain, Saturn named period with its end month when it holds one (the three phases of Sade Sati, Kantaka, Ashtama), the Moon of the day, and one invitation. Written in second person in the requested language; one birth reads one text for one sky.
+         */
+        interpretation: string;
+        /**
          * Highlighted transits from slow-moving planets (Jupiter, Saturn, Rahu, Ketu), most impactful for Gochar analysis.
          */
         keyTransits: Array<{
@@ -29570,7 +29615,7 @@ export type PostVedicAstrologyTransitResponses = {
              */
             planet: string;
             /**
-             * Human-readable transit summary, naming the rashi being transited and both house readings: from the Lagna, then from the natal Moon.
+             * The reading of this transit in the requested language: the rashi and its house from the natal Moon with the months the graha entered and leaves that sign, what the transit invites attention to, the classical verdict it reaches (favourable house, vedha, bindus, dignity) and the house it crosses from the Lagna.
              */
             description: string;
             /**
@@ -29582,11 +29627,11 @@ export type PostVedicAstrologyTransitResponses = {
              */
             houseFromMoon: number;
             /**
-             * Notable degree-based angular aspects to natal planets from this slow-moving transiting planet, in Western vocabulary.
+             * Notable degree-based angular aspects to natal planets from this slow-moving transiting planet, in Western vocabulary, labelled in the requested language.
              */
             aspects: Array<string>;
             /**
-             * Graha drishti this slow-moving transiting graha casts on the natal grahas, the Vedic reading. Empty for Rahu and Ketu, which cast none.
+             * Graha drishti this slow-moving transiting graha casts on the natal grahas, the Vedic reading, labelled in the requested language. Empty for Rahu and Ketu, which cast none.
              */
             drishti: Array<string>;
         }>;
@@ -38025,7 +38070,7 @@ export type PostChineseAstrologyBaziChartResponses = {
             meaning: string;
         }>;
         /**
-         * One-paragraph reading composed from the Day Master nature and the seasonal state of its element in the birth month. The narrative entry point for a chart, for a consumer that renders one block before the detail.
+         * The whole-chart reading in the second person, written for this chart: the Day Master and its season, the element balance read through what each strong or missing element is to the Day Master, the Ten God of the month branch that frames the chart, and the pillar interactions that matter most, each named with the life areas it joins. One person reads the same text on every call. The narrative entry point for a chart, for a consumer that renders one block before the detail.
          */
         summary: string;
     };
@@ -40910,7 +40955,7 @@ export type PostChineseAstrologyZodiacSignResponses = {
          */
         polarity: string;
         /**
-         * Composed reading of the sign under its year phase. The sign contributes the temperament and the phase contributes the register.
+         * The sign reading in the second person: the temperament of the animal, how the year element meets the animal own fixed element in the five-element cycle, and one invitation. Shared by everyone born in that sexagenary year, as a year sign is.
          */
         interpretation: string;
         /**
@@ -75529,6 +75574,10 @@ export type PostReportsNatalResponses = {
          * The report as CommonMark. Present when format is markdown.
          */
         markdown?: string;
+        /**
+         * Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+         */
+        saveToken?: string;
     };
 };
 
@@ -75707,6 +75756,10 @@ export type PostReportsSynastryResponses = {
          * The report as CommonMark. Present when format is markdown.
          */
         markdown?: string;
+        /**
+         * Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+         */
+        saveToken?: string;
     };
 };
 
@@ -75885,6 +75938,10 @@ export type PostReportsKundliResponses = {
          * The report as CommonMark. Present when format is markdown.
          */
         markdown?: string;
+        /**
+         * Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+         */
+        saveToken?: string;
     };
 };
 
@@ -76063,6 +76120,10 @@ export type PostReportsMatchmakingResponses = {
          * The report as CommonMark. Present when format is markdown.
          */
         markdown?: string;
+        /**
+         * Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+         */
+        saveToken?: string;
     };
 };
 
@@ -76241,6 +76302,10 @@ export type PostReportsYearlyForecastResponses = {
          * The report as CommonMark. Present when format is markdown.
          */
         markdown?: string;
+        /**
+         * Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+         */
+        saveToken?: string;
     };
 };
 
@@ -76419,6 +76484,10 @@ export type PostReportsHumanDesignResponses = {
          * The report as CommonMark. Present when format is markdown.
          */
         markdown?: string;
+        /**
+         * Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+         */
+        saveToken?: string;
     };
 };
 
@@ -76597,6 +76666,10 @@ export type PostReportsBaziResponses = {
          * The report as CommonMark. Present when format is markdown.
          */
         markdown?: string;
+        /**
+         * Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+         */
+        saveToken?: string;
     };
 };
 
@@ -76775,6 +76848,10 @@ export type PostReportsNumerologyResponses = {
          * The report as CommonMark. Present when format is markdown.
          */
         markdown?: string;
+        /**
+         * Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+         */
+        saveToken?: string;
     };
 };
 
@@ -76953,6 +77030,10 @@ export type PostReportsTarotResponses = {
          * The report as CommonMark. Present when format is markdown.
          */
         markdown?: string;
+        /**
+         * Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+         */
+        saveToken?: string;
     };
 };
 

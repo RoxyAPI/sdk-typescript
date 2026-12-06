@@ -2415,6 +2415,7 @@ const { data } = await roxy.reports.generateNatalReport({
       theme: 'practitioner',
     },
     readings: true,
+    saveToken: '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
   },
 });
 
@@ -2451,6 +2452,7 @@ const { data } = await roxy.reports.generateSynastryReport({
       theme: 'practitioner',
     },
     readings: true,
+    saveToken: '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
   },
 });
 
@@ -2475,6 +2477,7 @@ const { data } = await roxy.reports.generateKundliReport({
       theme: 'practitioner',
     },
     readings: true,
+    saveToken: '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
   },
 });
 
@@ -2508,6 +2511,7 @@ const { data } = await roxy.reports.generateMatchmakingReport({
       theme: 'practitioner',
     },
     readings: true,
+    saveToken: '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
   },
 });
 
@@ -2532,6 +2536,7 @@ const { data } = await roxy.reports.generateYearlyForecastReport({
       theme: 'practitioner',
     },
     readings: true,
+    saveToken: '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
   },
 });
 
@@ -2555,6 +2560,7 @@ const { data } = await roxy.reports.generateHumanDesignReport({
       theme: 'practitioner',
     },
     readings: true,
+    saveToken: '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
   },
 });
 
@@ -2582,6 +2588,7 @@ const { data } = await roxy.reports.generateBaziReport({
       theme: 'practitioner',
     },
     readings: true,
+    saveToken: '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
   },
 });
 
@@ -2605,6 +2612,7 @@ const { data } = await roxy.reports.generateNumerologyReport({
       theme: 'practitioner',
     },
     readings: true,
+    saveToken: '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
   },
 });
 
@@ -2625,6 +2633,7 @@ const { data } = await roxy.reports.generateTarotReport({
       theme: 'practitioner',
     },
     readings: true,
+    saveToken: '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
   },
 });
 ```
