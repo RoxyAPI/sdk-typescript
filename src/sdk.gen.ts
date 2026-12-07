@@ -2073,7 +2073,7 @@ export class ChineseAstrology extends HeyApiClient {
     /**
      * Daily Chinese zodiac reading - Day pillar forecast by animal sign
      *
-     * Get the daily reading for one Chinese zodiac animal, built from the sexagenary day pillar rather than from a rotation of stock text. The day carries its own Earthly Branch, that branch stands in exactly one of six classical relations to the requested sign, and the reading is that relation applied to the sign temperament. Returns the day pillar, the relation, an energy rating, overview, love and career guidance, advice, and the sexagenary year in force with its Ben Ming Nian flag. Content is fixed for a given date and rolls over at midnight, by default UTC.
+     * Get the daily reading for one Chinese zodiac animal, built from the sexagenary day pillar rather than from a rotation of stock text. The day carries its own Earthly Branch, that branch stands in exactly one of six classical relations to the requested sign, and the reading is written for that relation, the day phase against the sign phase, and the sign temperament. Returns the day pillar, the relation, an energy rating, overview, love and career guidance, advice, and the sexagenary year in force with its Ben Ming Nian flag. Content is fixed for a given date and rolls over at midnight, by default UTC.
      */
     public getDailyZodiacReading<ThrowOnError extends boolean = false>(options: Options<GetChineseAstrologyZodiacByIdDailyData, ThrowOnError>): RequestResult<GetChineseAstrologyZodiacByIdDailyResponses, GetChineseAstrologyZodiacByIdDailyErrors, ThrowOnError> {
         return (options.client ?? this.client).get<GetChineseAstrologyZodiacByIdDailyResponses, GetChineseAstrologyZodiacByIdDailyErrors, ThrowOnError>({

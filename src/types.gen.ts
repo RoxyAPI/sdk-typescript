@@ -10,7 +10,7 @@ export type NatalChartResponse = {
      */
     interpretation?: {
         /**
-         * Whole-chart natal reading connecting the Sun, Moon, Ascendant, central signature and the tension that shapes their expression.
+         * Whole-chart natal reading connecting the Sun, Moon, Ascendant, central signature and the tension that shapes their expression. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
          */
         opening: string;
         /**
@@ -1028,7 +1028,7 @@ export type TransitsResponse = {
          */
         summary: string;
         /**
-         * The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect found.
+         * The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect found. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
          */
         detailed: string;
     };
@@ -3316,7 +3316,7 @@ export type BirthChartResponse = {
          */
         summary: string;
         /**
-         * The whole-chart reading in three paragraphs separated by a blank line: how the Lagna (ascendant) rashi and the Moon rashi relate, counted from each other, with the paksha (lunar fortnight) of birth, or the dark Moon when the Moon is combust; where the Lagna lord sits, its strength and its distance from the Moon; then the chart signature, such as a Pancha Mahapurusha or Gajakesari yoga, a cluster of grahas in one bhava, or an exalted graha.
+         * The whole-chart reading in three paragraphs: how the Lagna (ascendant) rashi and the Moon rashi relate, counted from each other, with the paksha (lunar fortnight) of birth, or the dark Moon when the Moon is combust; where the Lagna lord sits, its strength and its distance from the Moon; then the chart signature, such as a Pancha Mahapurusha or Gajakesari yoga, a cluster of grahas in one bhava, or an exalted graha. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
          */
         detailed: string;
     };
@@ -8115,7 +8115,7 @@ export type Card = {
          */
         keywords: Array<string>;
         /**
-         * Full narrative interpretation of the card in this orientation. Covers symbolism, life lessons, and guidance for the querent.
+         * Full narrative interpretation of the card in this orientation. Covers symbolism, life lessons, and guidance for the querent. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
          */
         description: string;
         /**
@@ -8148,7 +8148,7 @@ export type Card = {
          */
         keywords: Array<string>;
         /**
-         * Full narrative interpretation of the card in this orientation. Covers symbolism, life lessons, and guidance for the querent.
+         * Full narrative interpretation of the card in this orientation. Covers symbolism, life lessons, and guidance for the querent. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
          */
         description: string;
         /**
@@ -8212,7 +8212,7 @@ export type DrawnCard = {
      */
     keywords: Array<string>;
     /**
-     * Full interpretation of this card in its current orientation, providing detailed divination guidance.
+     * Full interpretation of this card in its current orientation, providing detailed divination guidance. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
      */
     meaning: string;
     /**
@@ -11340,7 +11340,7 @@ export type GetAstrologyMoonPhaseCurrentResponses = {
              */
             summary: string;
             /**
-             * Daily moon phase reading: the gift and strain of the phase in the Moon sign; the primary phase (New Moon, First Quarter Moon, Full Moon or Last Quarter Moon) when it is exact today or tomorrow, otherwise how far the phase has run between two primaries; the next primary phase and its date in the request timezone; and a closing line for the day, written with its reading. Paragraphs are separated by blank lines; the same request inputs read the same text.
+             * Daily moon phase reading: the gift and strain of the phase in the Moon sign; the primary phase (New Moon, First Quarter Moon, Full Moon or Last Quarter Moon) when it is exact today or tomorrow, otherwise how far the phase has run between two primaries; the next primary phase and its date in the request timezone; and a closing line for the day, written with its reading. Paragraphs are separated by blank lines; the same request inputs read the same text. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
              */
             detailed: string;
         };
@@ -11919,7 +11919,7 @@ export type PostAstrologySynastryResponses = {
              */
             summary: string;
             /**
-             * A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond.
+             * A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
              */
             detailed: string;
         };
@@ -13753,7 +13753,7 @@ export type PostAstrologyTransitAspectsResponses = {
              */
             summary: string;
             /**
-             * The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect before any filter applies.
+             * The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect before any filter applies. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
              */
             detailed: string;
         };
@@ -16326,7 +16326,7 @@ export type GetAstrologyHoroscopeBySignDailyResponses = {
          */
         advice: string;
         /**
-         * The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 80 to 120 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+         * The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 80 to 120 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
          */
         column: string;
         /**
@@ -16665,7 +16665,7 @@ export type GetAstrologyHoroscopeBySignWeeklyResponses = {
          */
         advice: string;
         /**
-         * The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 120 to 160 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+         * The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 120 to 160 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
          */
         column: string;
         /**
@@ -16975,7 +16975,7 @@ export type GetAstrologyHoroscopeBySignMonthlyResponses = {
          */
         advice: string;
         /**
-         * The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 180 to 250 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+         * The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 180 to 250 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
          */
         column: string;
         /**
@@ -17315,7 +17315,7 @@ export type GetAstrologyHoroscopeBySignYearlyResponses = {
          */
         advice: string;
         /**
-         * The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 190 to 320 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+         * The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 190 to 320 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
          */
         column: string;
         /**
@@ -21544,7 +21544,7 @@ export type PostVedicAstrologyDashaCurrentResponses = {
              */
             summary: string;
             /**
-             * Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs are separated by blank lines.
+             * Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
              */
             detailed: string;
         };
@@ -25017,7 +25017,7 @@ export type PostVedicAstrologyPanchangDetailedResponses = {
              */
             summary: string;
             /**
-             * The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close.
+             * The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
              */
             detailed: string;
         };
@@ -34472,7 +34472,7 @@ export type PostHumanDesignBodygraphResponses = {
              */
             summary: string;
             /**
-             * The whole-chart reading in two paragraphs separated by a blank line: the shape of your definition and what drives your Throat, then your two Sun gates and the two Earth gates that complete your incarnation cross.
+             * The whole-chart reading in two paragraphs: the shape of your definition and what drives your Throat, then your two Sun gates and the two Earth gates that complete your incarnation cross. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
              */
             detailed: string;
         };
@@ -38520,12 +38520,12 @@ export type PostChineseAstrologyBaziLuckPillarsResponses = {
                 keynote: string;
             };
             /**
-             * Which returned luck pillar this year falls inside, by its index. The year a period begins in counts as inside it, though the handover falls in a month of that year. 0 means the year falls before the first luck pillar begins, in the stretch still governed by the natal chart alone.
+             * Which luck pillar this year falls inside, by its index. The year a period begins in counts as inside it, though the handover falls in a month of that year. 0 means the year falls before the first luck pillar begins, in the stretch still governed by the natal chart alone. An index above the returned count names a later decade that was not requested.
              */
             luckPillarIndex: number;
         }>;
         /**
-         * One-paragraph reading of the sequence direction and its start.
+         * The luck reading in the second person, written for this chart: the direction and the age the sequence starts, the decade annualFromYear falls in when it is sent (else the first decade) with its Ten God and family, the next change of family after it, and one invitation. One person reads the same text on every call.
          */
         summary: string;
     };
@@ -38819,6 +38819,10 @@ export type PostChineseAstrologyBaziDayMasterResponses = {
              */
             name: string;
             /**
+             * Factor name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.
+             */
+            nameLocalized?: string;
+            /**
              * The factor named in hanzi. Identical under every lang.
              */
             chinese: string;
@@ -38831,7 +38835,7 @@ export type PostChineseAstrologyBaziDayMasterResponses = {
              */
             contribution: number;
             /**
-             * What the factor actually found in this chart, in one clause.
+             * What the factor actually found in this chart, in one clause, with the element names in the requested language.
              */
             detail: string;
         }>;
@@ -38869,7 +38873,7 @@ export type PostChineseAstrologyBaziDayMasterResponses = {
             reading: string;
         }>;
         /**
-         * One-paragraph reading composed from the verdict, the seasonal state, and the rooting finding.
+         * The strength reading in the second person, written for this chart: the Day Master and its verdict, what the birth season means for carrying energy, the rooting finding, and the favourable elements read as balance, or the centred chart when the verdict is balanced. One person reads the same text on every call.
          */
         summary: string;
     };
@@ -39683,7 +39687,7 @@ export type PostChineseAstrologyBaziCompatibilityResponses = {
          */
         challengingCount: number;
         /**
-         * One-paragraph reading of the balance between binding and breaking interactions.
+         * The pairing read in the second person to person A: both Day Masters, what the Day Master of person B is to that of person A, and the interactions that matter most, each named with the life areas it joins in each chart. Names never print. The same pair reads the same text on every call.
          */
         summary: string;
     };
@@ -40077,7 +40081,7 @@ export type PostChineseAstrologyBaziAnnualForecastResponses = {
             keynote: string;
         };
         /**
-         * How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, and none means the two branches form no structural relation at all. Always English, whatever the lang parameter says.
+         * How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still join a wider pattern such as a trine. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.
          */
         yearBranchRelation: string;
         /**
@@ -40138,7 +40142,7 @@ export type PostChineseAstrologyBaziAnnualForecastResponses = {
             meaning: string;
         }>;
         /**
-         * One-paragraph reading of what the year asks of this chart.
+         * The year read in the second person against this chart: the Ten God of the annual stem and what it asks, the Ten God of the annual branch, how the annual animal stands to the birth year animal, and the natal pillars the year meets, each named by its life area. One person reads the same text for one year on every call.
          */
         summary: string;
     };
@@ -41240,7 +41244,7 @@ export type GetChineseAstrologyZodiacCompatibilityBySign1BySign2Responses = {
          */
         sharedElementLocalized?: string;
         /**
-         * Composed reading of the pair. The branch relation supplies the shape and the two temperaments supply the substance, so the reading is specific to this pair without being authored for it.
+         * The pair read in the second person to the first sign: the branch relation, the combined phase for a trine, and what each sign brings. Swapping the signs reads another text; the same pair reads the same text on every call.
          */
         summary: string;
         /**
@@ -41252,7 +41256,7 @@ export type GetChineseAstrologyZodiacCompatibilityBySign1BySign2Responses = {
          */
         frictions: Array<string>;
         /**
-         * The one thing worth doing differently, specific to this relation rather than generic relationship guidance.
+         * One invitation for the pair, specific to the branch relation rather than generic relationship guidance.
          */
         advice: string;
     };
@@ -41484,7 +41488,7 @@ export type GetChineseAstrologyZodiacByIdDailyResponses = {
              */
             animal: string;
             /**
-             * Five Element phase of the day Heavenly Stem. Together with the sign own phase this sets the energy rating, through the classical generating and controlling cycles.
+             * Five Element phase of the day Heavenly Stem. Together with the phase of the sign this sets the energy rating, through the classical generating and controlling cycles.
              */
             element: string;
         };
@@ -41497,19 +41501,19 @@ export type GetChineseAstrologyZodiacByIdDailyResponses = {
          */
         energyRating: number;
         /**
-         * What the day does to this sign, from the branch relation and the phase of the day stem.
+         * The daily reading in the second person: how the day feels under its branch relation to this sign, the day animal and stem phase with the relation named, how the stem phase and its polarity stand to the phase of the sign, and what that brings forward in you. The same sign reads the same text all day, and no sentence repeats within a week.
          */
         overview: string;
         /**
-         * Relationship guidance for the day, specific to the branch relation.
+         * Closeness on a day of this branch relation, written for any reader: no partner assumed.
          */
         love: string;
         /**
-         * Work guidance for the day. Clash and harm days carry the traditional cautions about signings and launches.
+         * Work on the day, from what the day stem is to the sign: its phase and polarity against the phase of the sign, so two days of one phase read differently.
          */
         career: string;
         /**
-         * The one thing worth doing differently today, drawn from the relation and from this sign own habitual weak point.
+         * One invitation for the day, drawn from the branch relation.
          */
         advice: string;
         /**
@@ -41533,7 +41537,7 @@ export type GetChineseAstrologyZodiacByIdDailyResponses = {
              */
             relationship: string;
             /**
-             * One line on the year relationship, or on the Ben Ming Nian year when the year animal matches the sign.
+             * One line naming the year animal and how it stands to the sign, or the Ben Ming Nian year when the year animal matches the sign.
              */
             note: string;
         };
@@ -63313,7 +63317,7 @@ export type PostTarotDailyResponses = {
         seed: string;
         card: DrawnCard;
         /**
-         * Concise daily tarot message summarizing the card, its orientation, key themes, and brief guidance for the day.
+         * The daily tarot message: the date, the card and its orientation, its key themes, and the full card meaning, ready to print as the reading of the day. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
          */
         dailyMessage: string;
     };
@@ -63522,7 +63526,7 @@ export type PostTarotYesNoResponses = {
             imageUrl: string;
         };
         /**
-         * Contextual narrative explaining why this card answers the question with this result. Connects card meaning, orientation, and arcana strength into actionable guidance.
+         * Contextual narrative explaining why this card answers the question with this result, followed by the full card meaning. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
          */
         interpretation: string;
     };
@@ -69072,7 +69076,7 @@ export type PostIchingDailyResponses = {
             };
         };
         /**
-         * Concise daily message summarizing the hexagram guidance
+         * The daily I Ching message: the date, the hexagram in English and Chinese, and its full practical advice, ready to print as the guidance of the day.
          */
         dailyMessage: string;
     };
@@ -73653,7 +73657,7 @@ export type PostDreamsDailyResponses = {
             meaning: string;
         };
         /**
-         * Concise daily message summarizing the dream symbol and its key themes for quick reflection.
+         * The daily dream message: the date, the symbol and its full meaning, ready to print as the reflection of the day.
          */
         dailyMessage: string;
     };
