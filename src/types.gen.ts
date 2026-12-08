@@ -34970,6 +34970,19 @@ export type PostHumanDesignConnectionResponses = {
      */
     200: {
         /**
+         * A reading of the whole connection chart that connects the composite definition, the channel dynamics and the centers between two people, written for this pair in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+         */
+        interpretation: {
+            /**
+             * The pair in three sentences: how the bond may feel, tied to its lead channel; the centers you define together and the shape they make; then the openness you share.
+             */
+            summary: string;
+            /**
+             * The connection reading: each dynamic between you, the spark first, its leading channels read through their meaning and the rest named, with one spark channel gate by gate; then the centers one of you defines where the other is open, those only the pair defines and those you both define. Written to person A as you, with person B as they; one pair reads one text in either order. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+             */
+            detailed: string;
+        };
+        /**
          * All unique active Human Design gate numbers for person A, in ascending order, including hanging gates that do not complete a channel. Use with personBGates to draw every activation on the combined bodygraph. Gate numbers are machine identifiers and do not change with lang.
          */
         personAGates?: Array<number>;
@@ -35261,6 +35274,19 @@ export type PostHumanDesignPentaResponses = {
      */
     200: {
         /**
+         * A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+         */
+        interpretation: {
+            /**
+             * The group in two or three sentences: how it may feel together, tied to its lead Penta channel; how many of the six channels it completes and on which side; then the channels with a gap.
+             */
+            summary: string;
+            /**
+             * The group reading: what a Penta is; the lead channel, the next complete one and the first with a gap read through their meaning, with how many of you carry each, and the other channels named by state; gaps read as where the group may feel a pull or lean on someone outside; then a close. Written to the group as a whole, no member singled out; one group reads one text in any member order. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+             */
+            detailed: string;
+        };
+        /**
          * Number of people in the group, always between 3 and 5.
          */
         memberCount: number;
@@ -35543,6 +35569,19 @@ export type PostHumanDesignTransitResponses = {
      * Transit overlay with transiting activations, completed channels, temporary centers, and a summary
      */
     200: {
+        /**
+         * A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+         */
+        interpretation: {
+            /**
+             * The transit in a few sentences: how it may feel, tied to the longest channel it completes for you; the Sun gate, as the backdrop everyone shares or as part of your own chart; then what the sky does to your chart: the open centers it lends definition to, a channel it completes, or the quiet when nothing completes.
+             */
+            summary: string;
+            /**
+             * The transit reading in two paragraphs: the transit gates meeting your own gates, the longest held first, each with the channel it completes, the day that planet leaves the gate and the two gate themes, then the rest by name and the channels the sky completes for everyone; then what the borrowed centers lend, closing on your authority, which no transit changes. Written for the transit date, so a daily reader meets fresh wording each day. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+             */
+            detailed: string;
+        };
         /**
          * Date the transit overlay was computed for, in YYYY-MM-DD UTC.
          */
@@ -37388,6 +37427,19 @@ export type PostHumanDesignVariablesResponses = {
      */
     200: {
         /**
+         * A reading of the whole Variables configuration that connects the four arrows, their Colors and their directions, written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+         */
+        interpretation: {
+            /**
+             * The four arrows in two or three sentences: how they lean together, strategic or receptive; what the body side and the mind side do; and, when an arrow sits on a boundary, which one a birth time minutes off could change.
+             */
+            summary: string;
+            /**
+             * The arrows read as one person, the most telling first: each Color through its own arrow, the direction with it, and the strongest sense on Determination; an arrow on a boundary held as a possibility and never read as fact; then where to begin. Written to the chart owner as you. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+             */
+            detailed: string;
+        };
+        /**
          * The four Variable arrows: Determination and Environment from the design side, Perspective and Motivation from the personality side. Together they form the Rave Variables / Primary Health System layer that sits beneath Type, Strategy, Authority, and Profile.
          */
         arrows: Array<{
@@ -37396,7 +37448,7 @@ export type PostHumanDesignVariablesResponses = {
              */
             key: string;
             /**
-             * Arrow name. Determination is the top-left arrow governing the Primary Health System and digestion, Environment the bottom-left arrow, Perspective the bottom-right arrow also called View, and Motivation the top-right arrow. Always English, whatever the lang parameter says. Use nameLocalized for anything a reader sees.
+             * Arrow name. Determination is the top-left arrow, how the system reads the way a person takes things in, Environment the bottom-left arrow, the setting it pictures, Perspective the bottom-right arrow also called View, and Motivation the top-right arrow. Always English, whatever the lang parameter says. Use nameLocalized for anything a reader sees.
              */
             name: string;
             /**
