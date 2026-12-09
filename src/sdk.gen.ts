@@ -729,7 +729,7 @@ export class VedicAstrology extends HeyApiClient {
     /**
      * Get divisional chart (Varga) - D2 to D60 Calculator
      *
-     * Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart).
+     * Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart). Every chart carries a reading written for this birth: the division read through its own Lagna, Lagna lord, dignities and Vargottama grahas for the life area it serves.
      */
     public generateDivisionalChart<ThrowOnError extends boolean = false>(options?: Options<PostVedicAstrologyDivisionalChartData, ThrowOnError>): RequestResult<PostVedicAstrologyDivisionalChartResponses, PostVedicAstrologyDivisionalChartErrors, ThrowOnError> {
         return (options?.client ?? this.client).post<PostVedicAstrologyDivisionalChartResponses, PostVedicAstrologyDivisionalChartErrors, ThrowOnError>({
@@ -1431,7 +1431,7 @@ export class VedicAstrology extends HeyApiClient {
     /**
      * List all 12 Rashis - Vedic Zodiac Signs Reference
      *
-     * Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and personality characteristics for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.
+     * Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.
      */
     public listRashis<ThrowOnError extends boolean = false>(options?: Options<GetVedicAstrologyRashisData, ThrowOnError>): RequestResult<GetVedicAstrologyRashisResponses, GetVedicAstrologyRashisErrors, ThrowOnError> {
         return (options?.client ?? this.client).get<GetVedicAstrologyRashisResponses, GetVedicAstrologyRashisErrors, ThrowOnError>({
@@ -1444,7 +1444,7 @@ export class VedicAstrology extends HeyApiClient {
     /**
      * Get Rashi by ID - Vedic Zodiac Sign Detail
      *
-     * Get detailed information for a single rashi (zodiac sign) by its Vedic ID slug. Returns Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and personality characteristics.
+     * Get detailed information for a single rashi (zodiac sign) by its Vedic ID slug. Returns Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and traditional significations.
      */
     public getRashi<ThrowOnError extends boolean = false>(options: Options<GetVedicAstrologyRashisByIdData, ThrowOnError>): RequestResult<GetVedicAstrologyRashisByIdResponses, GetVedicAstrologyRashisByIdErrors, ThrowOnError> {
         return (options.client ?? this.client).get<GetVedicAstrologyRashisByIdResponses, GetVedicAstrologyRashisByIdErrors, ThrowOnError>({
@@ -1457,7 +1457,7 @@ export class VedicAstrology extends HeyApiClient {
     /**
      * List all 27 Nakshatras - Lunar Mansions Reference
      *
-     * Get the complete list of 27 nakshatras (lunar mansions) in Vedic astrology. Returns names, zodiac ranges, ruling planets, presiding deities, symbols, personality characteristics, and traditional remedies (mantras, gemstones, rituals) for each nakshatra from Ashwini to Revati. Essential for nakshatra lookup tables, dasha period calculations, muhurta selection, and astrology app reference data.
+     * Get the complete list of 27 nakshatras (lunar mansions) in Vedic astrology. Returns names, zodiac ranges, ruling planets, presiding deities, symbols, significations, and traditional remedies (mantras, gemstones, rituals) for each nakshatra from Ashwini to Revati. Essential for nakshatra lookup tables, dasha period calculations, muhurta selection, and astrology app reference data.
      */
     public listNakshatras<ThrowOnError extends boolean = false>(options?: Options<GetVedicAstrologyNakshatrasData, ThrowOnError>): RequestResult<GetVedicAstrologyNakshatrasResponses, GetVedicAstrologyNakshatrasErrors, ThrowOnError> {
         return (options?.client ?? this.client).get<GetVedicAstrologyNakshatrasResponses, GetVedicAstrologyNakshatrasErrors, ThrowOnError>({
@@ -1470,7 +1470,7 @@ export class VedicAstrology extends HeyApiClient {
     /**
      * Get Nakshatra by ID - Lunar Mansion Detail
      *
-     * Get detailed information for a single nakshatra (lunar mansion) by its ID slug, one of the 27 nakshatras of Vedic astrology. Returns name, zodiac range, ruling planet, presiding deity, symbol, personality characteristics, and traditional remedies including mantras, gemstones, and rituals.
+     * Get detailed information for a single nakshatra (lunar mansion) by its ID slug, one of the 27 nakshatras of Vedic astrology. Returns name, zodiac range, ruling planet, presiding deity, symbol, significations, and traditional remedies including mantras, gemstones, and rituals.
      */
     public getNakshatra<ThrowOnError extends boolean = false>(options: Options<GetVedicAstrologyNakshatrasByIdData, ThrowOnError>): RequestResult<GetVedicAstrologyNakshatrasByIdResponses, GetVedicAstrologyNakshatrasByIdErrors, ThrowOnError> {
         return (options.client ?? this.client).get<GetVedicAstrologyNakshatrasByIdResponses, GetVedicAstrologyNakshatrasByIdErrors, ThrowOnError>({

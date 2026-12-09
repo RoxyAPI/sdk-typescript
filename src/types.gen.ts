@@ -3671,6 +3671,19 @@ export type NavamsaRequest = {
 
 export type DivisionalChartResponse = {
     /**
+     * Reading of this divisional chart written for this birth: the life area of the division read through its own Lagna, Lagna lord, dignities and Vargottama grahas. Every fact it names is in this response.
+     */
+    interpretation: {
+        /**
+         * The division at a glance in two sentences: the life area this varga reads and the rashi on its Lagna (ascendant), then where the varga Lagna lord sits, by bhava.
+         */
+        summary: string;
+        /**
+         * The varga read in three paragraphs: how the Lagna rashi meets this life area and each graha on the Lagna; the Lagna lord by the element of its rashi, where that rashi and its bhava pull apart, and its dignity and Vargottama standing in one line; the natural significator (karaka) of the division, or in D2 the Sun and Moon halves, then the other grahas exalted, in own rashi, debilitated or Vargottama here and a bhava holding three or more grahas, closed on the strongest of those facts. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+         */
+        detailed: string;
+    };
+    /**
      * Metadata about the selected divisional chart.
      */
     division: {
@@ -4366,12 +4379,12 @@ export type PlanetaryPositionsResponse = {
              */
             symbol?: string;
             /**
-             * Personality traits and behavioral tendencies when a planet occupies this nakshatra. Used for character analysis and prediction.
+             * What the nakshatra traditionally signifies: the meaning of its name, its deity and symbol, its themes in classical Jyotish texts and its muhurta class (light, soft, sharp, fierce, fixed, movable or mixed). The same catalogue text for any graha in this nakshatra.
              */
             characteristics?: string;
         };
         /**
-         * Vedic zodiac sign (rashi) details including Sanskrit name, symbol, elemental energy, and personality characteristics. Present when interpretation data is available.
+         * Vedic zodiac sign (rashi) details including Sanskrit name, symbol, governing Aditya, and traditional significations. Present when interpretation data is available.
          */
         rashiDetails?: {
             /**
@@ -4383,11 +4396,11 @@ export type PlanetaryPositionsResponse = {
              */
             symbol?: string;
             /**
-             * Elemental and gender classification of the rashi (Masculine/Feminine, Fire/Earth/Air/Water).
+             * Aditya (solar deity) governing this rashi in Vedic tradition.
              */
             energy?: string;
             /**
-             * Key personality traits and behavioral tendencies of this zodiac sign in Vedic astrology.
+             * What the rashi traditionally signifies: its quality (movable, fixed or dual), element and ruling graha, and its themes in classical Jyotish texts. The same catalogue text for any graha in this rashi.
              */
             characteristics?: string;
         };
@@ -6863,7 +6876,7 @@ export type RashiListResponse = Array<{
      */
     energy: string;
     /**
-     * Key personality traits and behavioral tendencies of natives born under this rashi.
+     * What the rashi traditionally signifies: its quality (movable, fixed or dual), element and ruling graha, and its themes in classical Jyotish texts.
      */
     characteristics: string;
 }>;
@@ -6894,7 +6907,7 @@ export type RashiResponse = {
      */
     energy: string;
     /**
-     * Key personality traits and behavioral tendencies of natives born under this rashi.
+     * What the rashi traditionally signifies: its quality (movable, fixed or dual), element and ruling graha, and its themes in classical Jyotish texts.
      */
     characteristics: string;
 };
@@ -6929,7 +6942,7 @@ export type NakshatraListResponse = Array<{
      */
     symbol: string;
     /**
-     * Personality traits, behavioral tendencies, and life themes for natives born under this nakshatra.
+     * What the nakshatra traditionally signifies: the meaning of its name, its deity and symbol, its themes in classical Jyotish texts and its muhurta class (light, soft, sharp, fierce, fixed, movable or mixed).
      */
     characteristics: string;
     /**
@@ -6937,15 +6950,15 @@ export type NakshatraListResponse = Array<{
      */
     remedies: {
         /**
-         * Recommended mantras for this nakshatra to enhance positive qualities.
+         * The presiding deity to whom tradition addresses the mantras of this nakshatra.
          */
         mantras: string;
         /**
-         * Recommended gemstones aligned with the ruling planet of this nakshatra.
+         * The navaratna gem of the graha that rules this nakshatra.
          */
         gemstones: string;
         /**
-         * Spiritual practices and daily rituals beneficial for natives of this nakshatra.
+         * What muhurta texts favor or set aside on days when the Moon is in this nakshatra, by its muhurta class.
          */
         rituals: string;
     };
@@ -6981,7 +6994,7 @@ export type NakshatraResponse = {
      */
     symbol: string;
     /**
-     * Personality traits, behavioral tendencies, and life themes for natives born under this nakshatra.
+     * What the nakshatra traditionally signifies: the meaning of its name, its deity and symbol, its themes in classical Jyotish texts and its muhurta class (light, soft, sharp, fierce, fixed, movable or mixed).
      */
     characteristics: string;
     /**
@@ -6989,15 +7002,15 @@ export type NakshatraResponse = {
      */
     remedies: {
         /**
-         * Recommended mantras for this nakshatra to enhance positive qualities.
+         * The presiding deity to whom tradition addresses the mantras of this nakshatra.
          */
         mantras: string;
         /**
-         * Recommended gemstones aligned with the ruling planet of this nakshatra.
+         * The navaratna gem of the graha that rules this nakshatra.
          */
         gemstones: string;
         /**
-         * Spiritual practices and daily rituals beneficial for natives of this nakshatra.
+         * What muhurta texts favor or set aside on days when the Moon is in this nakshatra, by its muhurta class.
          */
         rituals: string;
     };
@@ -30697,7 +30710,7 @@ export type GetVedicAstrologyRashisError = GetVedicAstrologyRashisErrors[keyof G
 
 export type GetVedicAstrologyRashisResponses = {
     /**
-     * Array of all 12 Vedic rashis (Mesha through Meen) with Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and personality characteristics.
+     * Array of all 12 Vedic rashis (Mesha through Meen) with Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations.
      */
     200: RashiListResponse;
 };
@@ -30847,7 +30860,7 @@ export type GetVedicAstrologyRashisByIdError = GetVedicAstrologyRashisByIdErrors
 
 export type GetVedicAstrologyRashisByIdResponses = {
     /**
-     * Single rashi with Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and personality characteristics.
+     * Single rashi with Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and traditional significations.
      */
     200: RashiResponse;
 };
@@ -30992,7 +31005,7 @@ export type GetVedicAstrologyNakshatrasError = GetVedicAstrologyNakshatrasErrors
 
 export type GetVedicAstrologyNakshatrasResponses = {
     /**
-     * Array of all 27 nakshatras (Ashwini through Revati) with zodiac ranges, ruling planets, deities, symbols, personality characteristics, and traditional remedies.
+     * Array of all 27 nakshatras (Ashwini through Revati) with zodiac ranges, ruling planets, deities, symbols, significations, and traditional remedies.
      */
     200: NakshatraListResponse;
 };
@@ -31142,7 +31155,7 @@ export type GetVedicAstrologyNakshatrasByIdError = GetVedicAstrologyNakshatrasBy
 
 export type GetVedicAstrologyNakshatrasByIdResponses = {
     /**
-     * Single nakshatra with zodiac range, ruling planet, presiding deity, symbol, personality characteristics, and traditional remedies (mantras, gemstones, rituals).
+     * Single nakshatra with zodiac range, ruling planet, presiding deity, symbol, significations, and traditional remedies (mantras, gemstones, rituals).
      */
     200: NakshatraResponse;
 };
@@ -47030,6 +47043,19 @@ export type PostMesoamericanAstrologyMayanChartResponses = {
      */
     200: {
         /**
+         * A reading of the whole chart written to the person born on this date, in the voice of the highland daykeeping tradition. Every day sign, number, date and convention it names is one this response returns; one date and one pair of conventions read one text on every call.
+         */
+        interpretation: {
+            /**
+             * The birth day in a few sentences: the nawal by its Kʼicheʼ name, what it gives you, how its number sets the pitch, and one possibility to try.
+             */
+            summary: string;
+            /**
+             * The full reading: the gift and the blind spot of the nawal, the trecena and the day that opens it, the four arms of the cross around the birth day, the Haab date, the night lord, the Long Count and the year bearer under the requested school, then a close. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+             */
+            detailed: string;
+        };
+        /**
          * Echo of the date the chart was computed from, in proleptic Gregorian.
          */
         date: string;
@@ -48087,6 +48113,19 @@ export type PostMesoamericanAstrologyMayanCompatibilityResponses = {
      * The comparison of the two days.
      */
     200: {
+        /**
+         * A reading of the two birth days together in the voice of the highland daykeeping tradition. It names only ties this response returns and never reads the score as a verdict; any close bond, with no romance, household or work assumed.
+         */
+        interpretation: {
+            /**
+             * The pair in a few sentences: both birth days by name, what each nawal brings to a close bond, and one line on the structural ties between the days, or on their absence.
+             */
+            summary: string;
+            /**
+             * The ties read one by one with what each names (the shared nawal, trecena, number, cross arm or world direction), or the open ground when none holds; then the pitch of the two numbers, the two trecena backdrops and a close. Written to person A as you, with person B as they; one pair reads one take in either order. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+             */
+            detailed: string;
+        };
         /**
          * The Tzolkin day the first person was born on.
          */
