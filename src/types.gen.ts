@@ -656,9 +656,22 @@ export type AspectsResponse = {
          */
         strength: number;
         /**
-         * Aspect nature for this pair: harmonious, challenging, or neutral. Always English, whatever the lang parameter says, because it is an identifier to compare and style on. This is the field to branch on; meaning.nature is the reference card characterisation of the aspect type and is translated for display.
+         * Aspect nature for this pair: harmonious, challenging, or neutral. Always English, whatever the lang parameter says, because it is an identifier to compare and style on. This is the field to branch on; meaning.nature is the reference card characterisation of the aspect type and is translated for display. Read aspectInterpretation for the sentence a reader sees.
          */
         interpretation: string;
+        /**
+         * Narrative interpretation of this aspect for this chart. The reference description of the aspect TYPE is not repeated per row, use GET or POST /astrology/aspects for that card.
+         */
+        aspectInterpretation: {
+            /**
+             * Short read of THIS pair of bodies as the aspect joins them in this chart. Type, orb, strength and motion stay in the fields beside it. Translated in place, so it arrives in the requested language.
+             */
+            summary: string;
+            /**
+             * Themes this aspect activates between the two bodies. Translated in place, so they arrive in the requested language.
+             */
+            keywords: Array<string>;
+        };
         /**
          * Aspect meaning with keywords, description, and nature classification.
          */
@@ -768,6 +781,15 @@ export type AspectsResponse = {
             [key: string]: number;
         };
     };
+    /**
+     * Whole-chart read of the aspect balance, the line POST /astrology/natal-chart prints for the same birth. Reads every aspect in the chart, whatever the planets and aspectTypes filters keep.
+     */
+    aspectsInterpretation: {
+        /**
+         * Narrative summary of the overall aspect pattern in this chart.
+         */
+        summary: string;
+    };
 };
 
 export type AspectsRequest = {
@@ -783,6 +805,14 @@ export type AspectsRequest = {
      * Timezone: an IANA name (e.g. "America/New_York", "Europe/London", or `cities[0].timezone` from /location/search) or decimal hours from UTC (e.g. -5 for EST, 5.5 for IST). An IANA name is resolved to the offset in force at the given date and time.
      */
     timezone: number | string;
+    /**
+     * Optional birth latitude in decimal degrees (-90 to 90). Positions and aspects do not depend on it; send the latitude and longitude given to POST /astrology/natal-chart and every aspect reads exactly as that chart reads it.
+     */
+    latitude?: number;
+    /**
+     * Optional birth longitude in decimal degrees (-180 to 180), sent with latitude so the aspect readings match the natal chart of the same birth.
+     */
+    longitude?: number;
     /**
      * Optional: specific bodies to calculate aspects for (defaults to all 14: the 10 classical planets, the lunar nodes, Chiron, and Black Moon Lilith)
      */
@@ -1721,12 +1751,12 @@ export type FixedStarsResponse = {
          */
         orb: number;
         /**
-         * Plain language meaning of this star contact, blending the star traditional nature with the chart point. Localized to the requested language.
+         * Reading of this star contact, one sentence in the requested language: the star and its planetary nature as Ptolemy or Vivian Robson gives it, what the star brings, and what the touched planet or angle carries. Two births with the same star on the same point rarely read the same words.
          */
         interpretation: string;
     }>;
     /**
-     * Short overview of the fixed-star report for previews and report intros: the number of conjunctions inside the orb and the tightest one found, or a plain statement that no star touches the chart. Localized to the requested language.
+     * The whole fixed-star reading in the requested language, ahead of the contacts: how many fall inside the orb and the tightest one, or, when none does, the nearest star and how far it sits.
      */
     summary: string;
 };
@@ -1794,12 +1824,12 @@ export type ArabicLotsResponse = {
          */
         formula: string;
         /**
-         * Plain language meaning of this lot in its sign, suitable for chart reports and AI agents. Localized to the requested language.
+         * One sentence reading this lot in its own sign and house, written for that birth: the same chart always reads the same text. Localized to the requested language.
          */
         interpretation: string;
     }>;
     /**
-     * Short overview of the lot set for previews and report intros.
+     * Whole-chart reading of the lot set: the element the lots lean toward, then the lot in the first or tenth house, written for that birth. Localized to the requested language.
      */
     summary: string;
 };
@@ -1906,12 +1936,12 @@ export type AsteroidsResponse = {
          */
         isRetrograde: boolean;
         /**
-         * Plain language meaning of this asteroid in its sign, suitable for chart reports and AI agents. Localized to the requested language.
+         * Reading of this asteroid in its sign and natal house, one sentence in the requested language: how its theme works in that sign and where in life it plays out. Two births with the asteroid in the same sign and house rarely read the same words.
          */
         interpretation: string;
     }>;
     /**
-     * Short overview of the asteroid set for previews and report intros.
+     * The whole asteroid reading in the requested language, ahead of the four: the element two or more of them share, and the asteroid in the first or tenth house when one is.
      */
     summary: string;
 };
@@ -2018,7 +2048,7 @@ export type LilithResponse = {
          */
         isRetrograde: boolean;
         /**
-         * Plain language meaning of this Lilith variant in its sign, suitable for chart reports and AI agents. Localized to the requested language.
+         * Plain language reading for chart reports and AI agents, localized to the requested language. The mean entry reads Black Moon Lilith by its sign and house: how your independence and refusal to be tamed find a voice, and the area of life where they surface. The true entry reads what the true apogee adds: the same placement confirmed, another house, or another sign beside the mean one. Dealt by the birth, so one chart always reads the same text.
          */
         interpretation: string;
         /**
@@ -2027,7 +2057,7 @@ export type LilithResponse = {
         note: string;
     }>;
     /**
-     * Short overview of both variants for previews and report intros.
+     * Whole-chart lead for previews and report intros: what Black Moon Lilith stands for and where the mean apogee sits, then, when Lilith sits in the first or tenth house, what that adds.
      */
     summary: string;
 };
@@ -56132,7 +56162,7 @@ export type PostNumerologyKarmicDebtResponses = {
             resolution: string;
         }>;
         /**
-         * Human-readable summary. Explains what the karmic debt findings mean or provides a positive affirmation when no debt is found.
+         * A written reading of the result: each debt found, the positions that carry it and what it asks, or the numbers checked when none is found. One name and birth date read the same text.
          */
         message: string;
     };
@@ -56685,7 +56715,7 @@ export type PostNumerologyPersonalYearResponses = {
          */
         theme: string;
         /**
-         * Detailed year forecast (200-300 words)
+         * The Personal Year read against the Birth Day from the birth date sent, in the language set by lang. One birthday reads the same text for the same year.
          */
         forecast: string;
         /**
@@ -56697,7 +56727,7 @@ export type PostNumerologyPersonalYearResponses = {
          */
         challenges: Array<string>;
         /**
-         * Practical guidance for navigating the year
+         * An invitation for the year, offered as a possibility and tied to the Birth Day.
          */
         advice: string;
     };
@@ -56970,15 +57000,15 @@ export type PostNumerologyCompatibilityResponses = {
             description: string;
         };
         /**
-         * Key relationship strengths
+         * What each number brings to the pair, one item per number pair: Life Path, then Expression and Soul Urge.
          */
         strengths: Array<string>;
         /**
-         * Potential relationship challenges
+         * Where the pair may rub, one item for the Life Path pair and one for the Soul Urge pair.
          */
         challenges: Array<string>;
         /**
-         * Practical relationship advice
+         * The pair read from both sets of numbers: the Life Path band, what each Expression and Soul Urge brings, and a conditional close.
          */
         advice: string;
     };
@@ -57633,7 +57663,7 @@ export type PostNumerologyChartResponses = {
                  */
                 theme: string;
                 /**
-                 * Detailed yearly forecast covering what to expect across career, relationships, health, and personal development. Provides month-by-month energy shifts and key turning points.
+                 * The Personal Year read against the Birth Day, in the language set by lang. One birthday reads the same text for the same year, here and on the Personal Year endpoint.
                  */
                 forecast: string;
                 /**
@@ -57645,7 +57675,7 @@ export type PostNumerologyChartResponses = {
                  */
                 challenges: Array<string>;
                 /**
-                 * Strategic guidance for making the most of this Personal Year. Covers timing decisions, areas to focus on, and the mindset that aligns with the current numerological energy.
+                 * An invitation for the Personal Year, offered as a possibility and tied to the Birth Day.
                  */
                 advice: string;
                 /**
@@ -57944,6 +57974,19 @@ export type PostNumerologyChartResponses = {
          * AI-ready holistic summary weaving all core numbers, karmic insights, and yearly forecast into a cohesive narrative. Ideal for generating personalized reports, chatbot responses, or one-page numerology overviews.
          */
         summary: string;
+        /**
+         * A written numerology reading of this person: every sentence reads two or more of their numbers together, so two people share a sentence only when they share those numbers. One name and birth date always read the same text.
+         */
+        interpretation: {
+            /**
+             * The reading in brief: the Life Path read with the Expression, then the Soul Urge against the Personality, in the language set by lang.
+             */
+            summary: string;
+            /**
+             * The full reading: the Life Path and Expression, the Birth Day and Maturity, any master numbers, karmic debts and karmic lessons, the Personal Year, and a close. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+             */
+            detailed: string;
+        };
     };
 };
 
@@ -59102,7 +59145,7 @@ export type PostNumerologyDualResponses = {
          */
         agreement: boolean;
         /**
-         * Plain-language comparison of the two systems for this name.
+         * What the Pythagorean and Chaldean readings of this name share or where they part, naming both numbers.
          */
         note: string;
     };
@@ -59289,7 +59332,7 @@ export type PostNumerologyBusinessNameResponses = {
          */
         industries: Array<string>;
         /**
-         * Plain-language guidance for using this number as a brand.
+         * A conditional note on the kind of offer the root suits, read with the compound beside it.
          */
         guidance: string;
         /**
@@ -59322,7 +59365,7 @@ export type PostNumerologyBusinessNameResponses = {
             sameAs?: number;
         } | null;
         /**
-         * One-line plain-language verdict for the business name.
+         * The Chaldean reading of the name after Cheiro: its compound and root and the impression they leave.
          */
         summary: string;
     };

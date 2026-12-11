@@ -250,7 +250,7 @@ export class Astrology extends HeyApiClient {
     /**
      * Calculate planetary aspects - Aspect finder for any date and time
      *
-     * Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
+     * Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Each aspect carries a reading of that pair for this birth, and one whole-chart line reads the balance of the aspects. Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
      */
     public calculateAspects<ThrowOnError extends boolean = false>(options?: Options<PostAstrologyAspectsData, ThrowOnError>): RequestResult<PostAstrologyAspectsResponses, PostAstrologyAspectsErrors, ThrowOnError> {
         return (options?.client ?? this.client).post<PostAstrologyAspectsResponses, PostAstrologyAspectsErrors, ThrowOnError>({
@@ -591,7 +591,7 @@ export class Astrology extends HeyApiClient {
     /**
      * Arabic lots calculator - seven Hermetic parts including Part of Fortune and Spirit
      *
-     * Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a plain language interpretation per lot, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
+     * Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a written reading per lot by its sign and house and a whole-chart summary, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
      */
     public calculateArabicLots<ThrowOnError extends boolean = false>(options?: Options<PostAstrologyArabicLotsData, ThrowOnError>): RequestResult<PostAstrologyArabicLotsResponses, PostAstrologyArabicLotsErrors, ThrowOnError> {
         return (options?.client ?? this.client).post<PostAstrologyArabicLotsResponses, PostAstrologyArabicLotsErrors, ThrowOnError>({
@@ -625,7 +625,7 @@ export class Astrology extends HeyApiClient {
     /**
      * Black Moon Lilith calculator - mean and true lunar apogee in the natal chart
      *
-     * Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed, retrograde flag, and a plain language interpretation for each variant. Built for natal astrology apps and AI agents exploring the wild, suppressed, and reclaimed self that Lilith represents.
+     * Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed and retrograde flag for each variant, a Lilith reading by sign and house, a line on what the true apogee adds beside the mean, and a whole-chart summary. Built for natal astrology apps and AI agents exploring the independent, instinctive self that Lilith represents.
      */
     public generateLilith<ThrowOnError extends boolean = false>(options?: Options<PostAstrologyLilithData, ThrowOnError>): RequestResult<PostAstrologyLilithResponses, PostAstrologyLilithErrors, ThrowOnError> {
         return (options?.client ?? this.client).post<PostAstrologyLilithResponses, PostAstrologyLilithErrors, ThrowOnError>({
@@ -2930,7 +2930,7 @@ export class Numerology extends HeyApiClient {
     /**
      * Calculate Personal Year - Personal Year number forecast API
      *
-     * Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast, opportunities, challenges and advice in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
+     * Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast and advice read against the Birth Day, and the opportunities and challenges of the year, in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
      */
     public calculatePersonalYear<ThrowOnError extends boolean = false>(options?: Options<PostNumerologyPersonalYearData, ThrowOnError>): RequestResult<PostNumerologyPersonalYearResponses, PostNumerologyPersonalYearErrors, ThrowOnError> {
         return (options?.client ?? this.client).post<PostNumerologyPersonalYearResponses, PostNumerologyPersonalYearErrors, ThrowOnError>({
@@ -2964,7 +2964,7 @@ export class Numerology extends HeyApiClient {
     /**
      * Generate numerology chart - Complete numerology reading API
      *
-     * Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, and a written summary, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
+     * Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, a written summary, and a full written reading that reads the numbers together, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
      */
     public generateNumerologyChart<ThrowOnError extends boolean = false>(options?: Options<PostNumerologyChartData, ThrowOnError>): RequestResult<PostNumerologyChartResponses, PostNumerologyChartErrors, ThrowOnError> {
         return (options?.client ?? this.client).post<PostNumerologyChartResponses, PostNumerologyChartErrors, ThrowOnError>({

@@ -130,6 +130,8 @@ const { data } = await roxy.astrology.calculateAspects({
     date: '1990-07-15',
     time: '14:30:00',
     timezone: 'America/New_York',
+    latitude: 40.7128,
+    longitude: -74.006,
     planets: ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars'],
     aspectTypes: ['CONJUNCTION', 'OPPOSITION', 'TRINE', 'SQUARE'],
   },
