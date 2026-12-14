@@ -1983,7 +1983,7 @@ export class ChineseAstrology extends HeyApiClient {
     /**
      * Calculate BaZi compatibility - Four Pillars matchmaking API
      *
-     * Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A tallied score summarises the balance and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
+     * Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A score that weighs the day pillars (spouse palace and Day Master) first summarises the balance, and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
      */
     public calculateBaziCompatibility<ThrowOnError extends boolean = false>(options?: Options<PostChineseAstrologyBaziCompatibilityData, ThrowOnError>): RequestResult<PostChineseAstrologyBaziCompatibilityResponses, PostChineseAstrologyBaziCompatibilityErrors, ThrowOnError> {
         return (options?.client ?? this.client).post<PostChineseAstrologyBaziCompatibilityResponses, PostChineseAstrologyBaziCompatibilityErrors, ThrowOnError>({
@@ -2408,7 +2408,7 @@ export class MesoamericanAstrology extends HeyApiClient {
     /**
      * Mayan nawal compatibility - Tzolkin pair analysis API
      *
-     * Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties the pair either has or does not, the weight each tie carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
+     * Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties and the one contrast the pair either has or does not, the weight each carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
      */
     public calculateMayanCompatibility<ThrowOnError extends boolean = false>(options: Options<PostMesoamericanAstrologyMayanCompatibilityData, ThrowOnError>): RequestResult<PostMesoamericanAstrologyMayanCompatibilityResponses, PostMesoamericanAstrologyMayanCompatibilityErrors, ThrowOnError> {
         return (options.client ?? this.client).post<PostMesoamericanAstrologyMayanCompatibilityResponses, PostMesoamericanAstrologyMayanCompatibilityErrors, ThrowOnError>({
@@ -3219,7 +3219,7 @@ export class Kabbalah extends HeyApiClient {
     /**
      * Compare two names - gematria name compatibility API with every component published
      *
-     * Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
+     * Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite, read from the sephirah each value points at and the pillars of the Tree of Life, is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
      */
     public calculateNameCompatibility<ThrowOnError extends boolean = false>(options: Options<PostKabbalahCompatibilityData, ThrowOnError>): RequestResult<PostKabbalahCompatibilityResponses, PostKabbalahCompatibilityErrors, ThrowOnError> {
         return (options.client ?? this.client).post<PostKabbalahCompatibilityResponses, PostKabbalahCompatibilityErrors, ThrowOnError>({

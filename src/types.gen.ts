@@ -6850,11 +6850,11 @@ export type KpDailyFinanceRequest = {
      */
     nodeType?: 'mean' | 'true';
     /**
-     * Houses whose significators count as gain, 1 to 12. Defaults to the convention, 2 and 11. Override it to run your own school: the two lists may not share a house.
+     * Houses whose significators count as gain, 1 to 12. Defaults to the convention, 2 and 11. Pass gainHouses [2,6,11] and lossHouses [5,8,12] to read the money groups of K.S. Krishnamurti, KP Reader VI (Horary Astrology), the loss group being the gain group counted from the 7th. Override it to run your own school: the two lists may not share a house.
      */
     gainHouses?: Array<number>;
     /**
-     * Houses whose significators count as loss, 1 to 12. Defaults to the convention, 6 and 8 and 12. Override it to run your own school: the two lists may not share a house.
+     * Houses whose significators count as loss, 1 to 12. Defaults to the convention, 6, 8, and 12. Pass gainHouses [2,6,11] and lossHouses [5,8,12] to read the money groups of K.S. Krishnamurti, KP Reader VI (Horary Astrology), the loss group being the gain group counted from the 7th. Override it to run your own school: the two lists may not share a house.
      */
     lossHouses?: Array<number>;
     /**
@@ -12141,7 +12141,7 @@ export type PostAstrologySynastryResponses = {
             }>;
         };
         /**
-         * Overall compatibility score (0-100). Calculated from the balance of harmonious vs challenging inter-chart aspects weighted by planet importance.
+         * Overall compatibility score (0-100, integer): the mean of the romantic, emotional, intellectual, physical and spiritual life-area scores. The same value as overallScore on compatibility-score for the same pair.
          */
         compatibilityScore: number;
         /**
@@ -15823,11 +15823,11 @@ export type PostAstrologyCompatibilityScoreResponses = {
      */
     200: {
         /**
-         * Overall compatibility score (0-100). Weighted average across romantic, emotional, intellectual, physical, and spiritual categories.
+         * Overall compatibility score (0-100, integer): the mean of the romantic, emotional, intellectual, physical and spiritual category scores. The same value as compatibilityScore on synastry for the same pair.
          */
         overallScore: number;
         /**
-         * Compatibility breakdown by life area. Each category evaluates specific planetary pair interactions that govern that domain.
+         * Compatibility breakdown by life area. Each category weighs the major inter-aspects between the planets that govern it, tighter contacts counting more; a category with no such contact reads the overall balance of the two charts.
          */
         categories: {
             /**
@@ -16048,44 +16048,44 @@ export type PostAstrologyCompatibilityScoreResponses = {
          */
         elementBalance: {
             /**
-             * Element distribution across person 1 natal planets.
+             * Element distribution of person 1, the same counts as elementDistribution on natal-chart.
              */
             person1: {
                 /**
-                 * Count of planets in fire signs (Aries, Leo, Sagittarius).
+                 * Count of the ten planets, Sun through Pluto, in fire signs (Aries, Leo, Sagittarius).
                  */
                 fire: number;
                 /**
-                 * Count of planets in earth signs (Taurus, Virgo, Capricorn).
+                 * Count of the ten planets, Sun through Pluto, in earth signs (Taurus, Virgo, Capricorn).
                  */
                 earth: number;
                 /**
-                 * Count of planets in air signs (Gemini, Libra, Aquarius).
+                 * Count of the ten planets, Sun through Pluto, in air signs (Gemini, Libra, Aquarius).
                  */
                 air: number;
                 /**
-                 * Count of planets in water signs (Cancer, Scorpio, Pisces).
+                 * Count of the ten planets, Sun through Pluto, in water signs (Cancer, Scorpio, Pisces).
                  */
                 water: number;
             };
             /**
-             * Element distribution across person 2 natal planets.
+             * Element distribution of person 2, the same counts as elementDistribution on natal-chart.
              */
             person2: {
                 /**
-                 * Count of planets in fire signs (Aries, Leo, Sagittarius).
+                 * Count of the ten planets, Sun through Pluto, in fire signs (Aries, Leo, Sagittarius).
                  */
                 fire: number;
                 /**
-                 * Count of planets in earth signs (Taurus, Virgo, Capricorn).
+                 * Count of the ten planets, Sun through Pluto, in earth signs (Taurus, Virgo, Capricorn).
                  */
                 earth: number;
                 /**
-                 * Count of planets in air signs (Gemini, Libra, Aquarius).
+                 * Count of the ten planets, Sun through Pluto, in air signs (Gemini, Libra, Aquarius).
                  */
                 air: number;
                 /**
-                 * Count of planets in water signs (Cancer, Scorpio, Pisces).
+                 * Count of the ten planets, Sun through Pluto, in water signs (Cancer, Scorpio, Pisces).
                  */
                 water: number;
             };
@@ -38120,7 +38120,7 @@ export type PostChineseAstrologyBaziChartResponses = {
          */
         interactions: Array<{
             /**
-             * Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
+             * Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
              */
             type: string;
             /**
@@ -38148,7 +38148,7 @@ export type PostChineseAstrologyBaziChartResponses = {
              */
             members: Array<string>;
             /**
-             * Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
+             * Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
              */
             transformsTo?: string;
             /**
@@ -39721,11 +39721,11 @@ export type PostChineseAstrologyBaziCompatibilityResponses = {
          */
         dayMasterRelation: string;
         /**
-         * Every combination, clash, harm and punishment that crosses between the two charts, with each position prefixed by its subject. Only cross-chart pairs are searched: a three-branch formation assembled from two different people is not a formation either chart holds, so trines are not reported here.
+         * Every combination, clash, harm and punishment that crosses between the two charts, with each position prefixed by its subject. Only cross-chart pairs are searched: a three-branch formation assembled from two different people is not a formation either chart holds, so trines are not reported here. A half combination, two branches of one trine, is a pair and is reported.
          */
         interactions: Array<{
             /**
-             * Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
+             * Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
              */
             type: string;
             /**
@@ -39753,7 +39753,7 @@ export type PostChineseAstrologyBaziCompatibilityResponses = {
              */
             members: Array<string>;
             /**
-             * Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
+             * Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
              */
             transformsTo?: string;
             /**
@@ -39770,7 +39770,7 @@ export type PostChineseAstrologyBaziCompatibilityResponses = {
             meaning: string;
         }>;
         /**
-         * Compatibility score from 0 to 100. A RoxyAPI tally over the interactions listed above rather than a figure from any classical text: it starts at a neutral 50, adds for each binding interaction and subtracts for each breaking one. Recompute it yourself from the interactions array if you want a different weighting.
+         * Compatibility score from 0 to 100, integer, a RoxyAPI tally over the interactions listed above. It starts at a neutral 50 and each interaction adds (harmonious) or subtracts (challenging) 2 points, times 2 for a stem combination, six combination or clash and 1 for a half combination, stem clash, harm or punishment, times 3 when it joins the two day pillars (the Day Masters and the spouse palaces), 2 when it touches one day pillar and 1 otherwise. Recompute it from the interactions array for a different weighting.
          */
         score: number;
         /**
@@ -40176,7 +40176,7 @@ export type PostChineseAstrologyBaziAnnualForecastResponses = {
             keynote: string;
         };
         /**
-         * How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still join a wider pattern such as a trine. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.
+         * How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still form a half combination with it, listed in interactions. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.
          */
         yearBranchRelation: string;
         /**
@@ -40192,7 +40192,7 @@ export type PostChineseAstrologyBaziAnnualForecastResponses = {
          */
         interactions: Array<{
             /**
-             * Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
+             * Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
              */
             type: string;
             /**
@@ -40220,7 +40220,7 @@ export type PostChineseAstrologyBaziAnnualForecastResponses = {
              */
             members: Array<string>;
             /**
-             * Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
+             * Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
              */
             transformsTo?: string;
             /**
@@ -48261,32 +48261,32 @@ export type PostMesoamericanAstrologyMayanCompatibilityResponses = {
          */
         daysApart: number;
         /**
-         * The five structural ties, in a fixed order, each either holding or not. Every one of them is a property of the count itself or of the measured daykeeper cross convention; what is ours is only the decision to weigh them together.
+         * The five structural ties and the one contrast, in a fixed order, each either holding or not. Every one of them is a property of the count itself, of the four world quarters or of the measured daykeeper cross convention; what is ours is only the decision to weigh them together.
          */
         components: Array<{
             /**
-             * Which tie this row reports: same-sign, same-trecena, same-number, cross-partner or shared-direction. Always English so it stays safe to switch on.
+             * Which component this row reports: the ties same-sign, same-trecena, same-number, cross-partner and shared-direction, or the contrast facing-direction (the two signs in opposite world quarters). Always English so it stays safe to switch on.
              */
             id: string;
             /**
-             * Whether this tie holds for the pair. Every component is returned whether it holds or not, so a caller can render the misses as well as the hits.
+             * Whether this component holds for the pair. Every component is returned whether it holds or not, so a caller can render the misses as well as the hits.
              */
             holds: boolean;
             /**
-             * Points this tie contributes to the score when it holds, and nothing when it does not. The weights are published rather than hidden precisely because the weighting is ours rather than traditional.
+             * Points this component adds to the score when it holds, and nothing when it does not; negative for the facing-direction contrast. The weights are published rather than hidden precisely because the weighting is ours rather than traditional.
              */
             weight: number;
             /**
-             * One line on what this tie means. Present ONLY when the tie holds, so a caller can render the hits without filtering and a miss carries no sentence to explain away.
+             * One line on what this component means. Present ONLY when it holds, so a caller can render the hits without filtering and a miss carries no sentence to explain away.
              */
             reading?: string;
         }>;
         /**
-         * A RoxyAPI COMPOSITE, not a traditional rating. No classical source rates a pair of Tzolkin days, so this number is a floor of 45 plus the weight of every tie that holds, capped at 100. The components above are what is sourced; this is what we built out of them, and it is labelled so that nobody cites it as tradition.
+         * A RoxyAPI COMPOSITE, not a traditional rating. No classical source rates a pair of Tzolkin days, so this number is a neutral 50 plus the weight of every component that holds, capped at 100: a pair with no tie reads 50, and only facing quarters take it below. The components above are what is sourced; this is what we built out of them, and it is labelled so that nobody cites it as tradition.
          */
         score: number;
         /**
-         * Coarse band the composite score falls in: excellent, strong, workable or reserved. Built for badges and filters that should not hard code a threshold against a number whose weighting may be tuned.
+         * Coarse band the composite score falls in: excellent (80 and up, the structure of a shared nawal), strong (60 and up, at least one tie net of any contrast), workable (50 and up, the neutral pair) or reserved (below 50, facing quarters with no tie). Built for badges and filters that should not hard code a threshold against a number whose weighting may be tuned.
          */
         verdict: string;
         /**
@@ -48294,7 +48294,7 @@ export type PostMesoamericanAstrologyMayanCompatibilityResponses = {
          */
         summary: string;
         /**
-         * The conventions this comparison was computed under. The direction scheme is echoed because one of the five ties is read off the world directions, which the two schemes assign differently.
+         * The conventions this comparison was computed under. The direction scheme is echoed because two components are read off the world directions, which the two schemes assign differently.
          */
         conventions: {
             /**
@@ -62488,11 +62488,11 @@ export type PostKabbalahCompatibilityResponses = {
             value: number;
         }>;
         /**
-         * The composite, 0 to 100. A RoxyAPI composite, not a classical measure: no source scores two names against each other, so the components below are published and the number is derivable from them.
+         * The composite, 0 to 100. A RoxyAPI composite, not a classical measure: no source scores two names against each other, so the components below are published and the number is 50 plus their points. Two names with nothing in common read 50, the ordinary case.
          */
         score: number;
         /**
-         * Which band the composite falls in: high, moderate or low. Derived from the score, always English.
+         * Which band the composite falls in: high (60 and up), moderate (50 and up) or low (below 50, reached only when the two sephirot face each other across the side pillars with no path between them). Derived from the score, always English.
          */
         band: string;
         /**
@@ -62500,19 +62500,19 @@ export type PostKabbalahCompatibilityResponses = {
          */
         components: Array<{
             /**
-             * Machine identifier of the component.
+             * Machine identifier of the component: equalStandardValue, sameSephirah, pillarRelation or sharedLetters.
              */
             id: string;
             /**
-             * What this component contributed.
+             * What this component contributed. Below zero only for pillarRelation, when the two sephirot sit on the facing side pillars, Mercy and Severity, with no path between them.
              */
             points: number;
             /**
-             * The most it can contribute. The four maxima sum to 100, so the weighting is visible rather than implied.
+             * The most it can contribute. The base of 50 plus the four maxima is 100, so the weighting is visible rather than implied.
              */
             maximum: number;
             /**
-             * Whether the component found anything at all.
+             * Whether the component found a tie. False for a pillarRelation contrast, whose points are below zero.
              */
             matched: boolean;
         }>;
