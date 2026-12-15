@@ -1,6 +1,6 @@
 # @roxyapi/sdk: Complete Method Reference
 
-> TypeScript SDK for RoxyAPI. Multi-domain spiritual and metaphysical intelligence API. Fully typed, zero runtime dependencies. Install: `npm install @roxyapi/sdk`
+> Astrology API SDK for TypeScript: 18+ insight domains on one key, planet positions verified against NASA JPL Horizons. Fully typed, zero runtime dependencies. Install: `npm install @roxyapi/sdk`
 
 Every method returns `{ data, error, response }`. Parameters use `{ path }` for URL segments, `{ body }` for POST data, `{ query }` for query strings.
 
@@ -10,7 +10,7 @@ const roxy = createRoxy(process.env.ROXY_API_KEY!);
 ```
 
 <!-- BEGIN:LANGS -->
-**Multi-language responses.** Interpretations are available in 10 languages: `en`, `tr`, `de`, `es`, `hi`, `pt`, `fr`, `ru`, `zh-Hans`, `zh-Hant`. Pass `query: { lang }` on any supported endpoint. Supported: astrology, vedicAstrology, forecast, humanDesign, chineseAstrology, fengShui, mesoamericanAstrology, vastu, numerology, kabbalah, tarot, biorhythm, ayurveda, iching, crystals, angelNumbers, reports, languages. English-only: dreams, location, usage. Languages without translations yet fall back to English.
+**Multi-language responses.** Interpretations are available in 10+ languages: `en`, `tr`, `de`, `es`, `hi`, `pt`, `fr`, `ru`, `zh-Hans`, `zh-Hant`. Pass `query: { lang }` on any supported endpoint. Supported: astrology, vedicAstrology, forecast, humanDesign, chineseAstrology, fengShui, mesoamericanAstrology, vastu, numerology, kabbalah, tarot, biorhythm, ayurveda, iching, crystals, angelNumbers, reports, languages. English-only: dreams, location, usage. Languages without translations yet fall back to English.
 <!-- END:LANGS -->
 
 ```typescript

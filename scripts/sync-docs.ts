@@ -347,7 +347,7 @@ function langNote(): string {
 	const supported = list(specTags.filter((t) => supportsLang.has(t)));
 	const englishOnly = list(specTags.filter((t) => !supportsLang.has(t)));
 	const langList = langs.map((l) => `\`${l}\``).join(', ');
-	return `${LANGS_BEGIN}\n**Multi-language responses.** Interpretations are available in ${langs.length} languages: ${langList}. Pass \`query: { lang }\` on any supported endpoint. Supported: ${supported}. English-only: ${englishOnly}. Languages without translations yet fall back to English.\n${LANGS_END}`;
+	return `${LANGS_BEGIN}\n**Multi-language responses.** Interpretations are available in ${langs.length}+ languages: ${langList}. Pass \`query: { lang }\` on any supported endpoint. Supported: ${supported}. English-only: ${englishOnly}. Languages without translations yet fall back to English.\n${LANGS_END}`;
 }
 
 // ─── Marker replacement ──────────────────────────────────────────────────────
