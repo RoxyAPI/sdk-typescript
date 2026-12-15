@@ -1,6 +1,6 @@
 {
 	"name": "@roxyapi/sdk",
-	"version": "1.3.27",
+	"version": "1.3.28",
 	"description": "Astrology API SDK for TypeScript: natal charts, horoscopes, Vedic kundli, tarot, numerology, human design and 18+ domains on one key. Typed, MCP ready.",
 	"type": "module",
 	"exports": {
