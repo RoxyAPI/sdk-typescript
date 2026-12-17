@@ -746,7 +746,7 @@ export class VedicAstrology extends HeyApiClient {
     /**
      * Calculate compatibility score - Gun Milan API (Ashtakoot Matching)
      *
-     * Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.
+     * Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), each read for the couple, a whole-match interpretation, Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.
      */
     public calculateGunMilan<ThrowOnError extends boolean = false>(options?: Options<PostVedicAstrologyCompatibilityData, ThrowOnError>): RequestResult<PostVedicAstrologyCompatibilityResponses, PostVedicAstrologyCompatibilityErrors, ThrowOnError> {
         return (options?.client ?? this.client).post<PostVedicAstrologyCompatibilityResponses, PostVedicAstrologyCompatibilityErrors, ThrowOnError>({

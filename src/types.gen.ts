@@ -1259,7 +1259,7 @@ export type AstrocartographyResponse = {
         };
     }>;
     /**
-     * Short overview of the astrocartography map for previews and report intros.
+     * Overview of the astrocartography map for previews and report intros: the Midheaven lines that run together (else the Sun and the Moon on their own meridians) with what each of those bodies brings, any extra bodies, and one line to try first.
      */
     summary: string;
 };
@@ -1632,12 +1632,12 @@ export type LocalSpaceResponse = {
             }>;
         };
         /**
-         * Plain-language reading of what travelling or facing along this body line tends to emphasize. Localized when a translation exists.
+         * Plain-language reading of this body line: what the body carries along its compass point and one thing to try that way, with its height at birth when notable. Localized when a translation exists.
          */
         interpretation: string;
     }>;
     /**
-     * One-line overview of the local space map.
+     * Overview of the local space map: the busiest bearing with every body on it, the body nearest the horizon at birth, and one bearing to try.
      */
     summary: string;
 };
@@ -3936,9 +3936,13 @@ export type CompatibilityResponse = {
      */
     isCompatible: boolean;
     /**
-     * Human-readable marriage recommendation based on overall score and dosha analysis. Indicates whether the union is recommended, and if not, specifies the reason (e.g. Nadi Dosha, Bhakoot Dosha, low overall score).
+     * Short marriage verdict based on overall score and dosha analysis, sized for a badge. Indicates whether the union is recommended, and if not, specifies the reason (e.g. Nadi Dosha, Bhakoot Dosha, low overall score).
      */
     recommendation: string;
+    /**
+     * Whole-match Gun Milan reading in one paragraph, addressed to the couple: the score band, the kootas at full marks and what the heaviest of them carries, each Nadi or Bhakoot dosha with the classical rule that cancels it, the koota furthest from full, and a closing note that follows the verdict. Deterministic: the same two births always read the same text.
+     */
+    interpretation: string;
     /**
      * List of active (uncancelled) doshas in the matching. Doshas that meet classical cancellation conditions from Muhurta Martanda or BPHS are excluded from this array and appear in doshaCancellations instead. Common doshas: Nadi Dosha (same Nadi type, 0/8 points), Bhakoot Dosha (inauspicious Moon sign distance, 0/7 points). Empty array when no doshas are present or all detected doshas are cancelled.
      */
@@ -3957,7 +3961,7 @@ export type CompatibilityResponse = {
         reason: string;
     }>;
     /**
-     * Detailed breakdown of compatibility scores across all 8 Ashtakoot kootas. Each category evaluates a different aspect of marital compatibility: temperament, physical, mental, financial, and health.
+     * Breakdown of all 8 Ashtakoot kootas in sheet order, each scored and read for the couple. Each koota weighs a different side of the match: shared purpose, mutual influence, daily rhythm, instinct, outlook, temperament, the shared home, and the nadi channel.
      */
     breakdown: Array<{
         /**
@@ -3981,7 +3985,7 @@ export type CompatibilityResponse = {
          */
         person2: string;
         /**
-         * Human-readable explanation of what this koota category evaluates.
+         * Reading of this koota for the couple: both classes (person1 and person2) named, how the tradition relates them, and what the points they earn mean in daily life. Directional kootas count from the first or second birth star.
          */
         description: string;
     }>;
@@ -15995,7 +15999,7 @@ export type PostAstrologyCompatibilityScoreResponses = {
                  */
                 person2Sign: string;
                 /**
-                 * Narrative analysis of how these two signs interact through this planet.
+                 * How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
                  */
                 description: string;
             };
@@ -16012,7 +16016,7 @@ export type PostAstrologyCompatibilityScoreResponses = {
                  */
                 person2Sign: string;
                 /**
-                 * Narrative analysis of how these two signs interact through this planet.
+                 * How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
                  */
                 description: string;
             };
@@ -16029,7 +16033,7 @@ export type PostAstrologyCompatibilityScoreResponses = {
                  */
                 person2Sign: string;
                 /**
-                 * Narrative analysis of how these two signs interact through this planet.
+                 * How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
                  */
                 description: string;
             };
@@ -16046,7 +16050,7 @@ export type PostAstrologyCompatibilityScoreResponses = {
                  */
                 person2Sign: string;
                 /**
-                 * Narrative analysis of how these two signs interact through this planet.
+                 * How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
                  */
                 description: string;
             };
@@ -16102,7 +16106,7 @@ export type PostAstrologyCompatibilityScoreResponses = {
              */
             sharedElement: string | null;
             /**
-             * How the elemental balance between charts shapes the relationship dynamic.
+             * How the leading element of each chart meets the other, addressed to person 1 as you and person 2 as they.
              */
             description: string;
         };
@@ -16115,7 +16119,7 @@ export type PostAstrologyCompatibilityScoreResponses = {
              */
             label: string;
             /**
-             * Narrative description of the relationship archetype and what it means.
+             * The archetype read for this couple: what its shape means, then the life area that comes easiest and the one that asks the most, when the scores differ.
              */
             description: string;
         };
@@ -16128,11 +16132,11 @@ export type PostAstrologyCompatibilityScoreResponses = {
          */
         challenges: Array<string>;
         /**
-         * Narrative overview of the relationship compatibility, highlighting the dominant themes.
+         * Overview of the match: the score band in words, then the life areas scoring highest and lowest when they differ.
          */
         summary: string;
         /**
-         * Detailed compatibility interpretation analyzing the synastry aspect patterns between both charts.
+         * The reading of the match: the heaviest inter-chart contact and its counterweight, the same sentences as interpretation.summary on synastry for the same ordered pair, then what the score band asks of the couple.
          */
         interpretation: string;
         /**
@@ -18117,7 +18121,7 @@ export type PostAstrologyAstrocartographyData = {
          */
         lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru' | 'zh-Hans' | 'zh-Hant';
         /**
-         * Optional comma separated list of extra bodies to plot beyond the ten classical planets. Allowed values: north-node, chiron, lilith. north-node is the mean lunar node. Unknown values are ignored. Defaults to none.
+         * Optional comma separated list of extra bodies to plot beyond the ten planets (Sun through Pluto). Allowed values: north-node, chiron, lilith. north-node is the mean lunar node. Unknown values are ignored. Defaults to none.
          */
         include?: string;
     };
@@ -18432,7 +18436,7 @@ export type PostAstrologyLocalSpaceData = {
          */
         lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru' | 'zh-Hans' | 'zh-Hant';
         /**
-         * Optional comma-separated extra bodies to add beyond the 10 classical planets. Allowed values: north-node, chiron, lilith. north-node is the mean lunar node. Omit to return the 10 classical planets only.
+         * Optional comma-separated extra bodies to add beyond the 10 planets (Sun through Pluto). Allowed values: north-node, chiron, lilith. north-node is the mean lunar node. Omit to return the 10 planets only.
          */
         include?: string;
     };
@@ -20193,7 +20197,7 @@ export type PostVedicAstrologyCompatibilityError = PostVedicAstrologyCompatibili
 
 export type PostVedicAstrologyCompatibilityResponses = {
     /**
-     * Ashtakoot Gun Milan result with total score out of 36, percentage, compatibility verdict, detected doshas (Nadi/Bhakoot) with cancellation analysis, dosha cancellation reasons when applicable, recommendation, and detailed breakdown of all 8 kootas.
+     * Ashtakoot Gun Milan result with total score out of 36, percentage, compatibility verdict, recommendation, whole-match interpretation, detected doshas (Nadi/Bhakoot) with cancellation analysis, dosha cancellation reasons when applicable, and a breakdown of all 8 kootas, each read for the couple.
      */
     200: CompatibilityResponse;
 };
