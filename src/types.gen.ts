@@ -4515,7 +4515,7 @@ export type ManglikResponse = {
      */
     description: string;
     /**
-     * Classical mitigating factors present in the chart (Mars in own sign or exalted); severity keeps its house grade
+     * Traditional mitigating factors present in the chart (Mars in own sign or exalted); severity keeps its house grade
      */
     exceptions?: Array<string>;
     /**
