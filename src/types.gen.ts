@@ -4591,7 +4591,7 @@ export type KalsarpaResponse = {
         ayanamsaDegrees: number;
     };
     /**
-     * Whether Kalsarpa dosha (Kalsarpa yoga) is present, all planets hemmed between Rahu-Ketu axis
+     * Whether Kalsarpa dosha (Kalsarpa yoga) is present: all seven planets on one side of the Rahu-Ketu axis, either arc
      */
     present: boolean;
     /**
@@ -4687,7 +4687,7 @@ export type SadhesatiResponse = {
         ayanamsaDegrees: number;
     };
     /**
-     * Whether Sade Sati is currently active, Saturn transiting 12th, 1st, or 2nd house from natal Moon
+     * Whether Sade Sati is currently active, Saturn transiting the 12th, 1st, or 2nd sign from the natal Moon
      */
     present: boolean;
     /**
@@ -4695,7 +4695,7 @@ export type SadhesatiResponse = {
      */
     severity?: 'Mild' | 'Moderate' | 'Severe';
     /**
-     * Current Sadhesati phase: Rising (12th house), Peak (1st house), or Setting (2nd house)
+     * Current Sadhesati phase as a localized label, also its key under effects.phases. Phases count signs from the natal Moon: Rising (12th sign), Peak (Moon sign), or Setting (2nd sign)
      */
     type?: string;
     /**
