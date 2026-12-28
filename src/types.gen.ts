@@ -1095,7 +1095,7 @@ export type TransitsRequest = {
      */
     time?: string;
     /**
-     * Transit timezone: decimal hours from UTC OR IANA name (e.g. "America/New_York"). IANA resolved to the DST-correct offset for the transit date. When `date` or `time` is omitted, the current moment is read in this zone, so `transitDate` and `transitTime` come back as its local clock. Defaults to 0 (UTC).
+     * Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. Transit timezone: decimal hours from UTC OR IANA name (e.g. "America/New_York"). IANA resolved to the DST-correct offset for the transit date. When `date` or `time` is omitted, the current moment is read in this zone, so `transitDate` and `transitTime` come back as its local clock. Defaults to 0 (UTC).
      */
     timezone?: number | string;
     /**
@@ -11185,7 +11185,7 @@ export type GetAstrologyMoonPhaseCurrentData = {
          */
         time?: string;
         /**
-         * IANA name (e.g. "America/New_York", "Europe/London"), decimal hours (e.g. -5 for EST, 1 for CET), or a fixed UTC offset (e.g. "-05:00"). IANA resolved to the DST-correct offset for the given date. With `date` omitted, today is the date in this zone. Defaults to 0 (UTC).
+         * Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. IANA name (e.g. "America/New_York", "Europe/London"), decimal hours (e.g. -5 for EST, 1 for CET), or a fixed UTC offset (e.g. "-05:00"). IANA resolved to the DST-correct offset for the given date. With `date` omitted, today is the date in this zone. Defaults to 0 (UTC).
          */
         timezone?: string;
     };
@@ -16212,7 +16212,7 @@ export type GetAstrologyHoroscopeBySignDailyData = {
          */
         date?: string;
         /**
-         * The clock the day is read on: it decides which events fall on the date, so a transit the evening before in the timezone of the end user is never called today, and which date is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. "America/New_York"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. "-05:00").
+         * Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. The clock the day is read on: it decides which events fall on the date, so a transit the evening before in the timezone of the end user is never called today, and which date is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. "America/New_York"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. "-05:00").
          */
         timezone?: string;
     };
@@ -16551,7 +16551,7 @@ export type GetAstrologyHoroscopeBySignWeeklyData = {
          */
         date?: string;
         /**
-         * The clock the week is read on: it decides which events fall inside the Monday to Sunday week, the day each is dated by, and which week is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. "America/New_York"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. "-05:00").
+         * Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. The clock the week is read on: it decides which events fall inside the Monday to Sunday week, the day each is dated by, and which week is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. "America/New_York"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. "-05:00").
          */
         timezone?: string;
     };
@@ -16861,7 +16861,7 @@ export type GetAstrologyHoroscopeBySignMonthlyData = {
          */
         date?: string;
         /**
-         * The clock the month is read on: it decides which events fall inside the calendar month, the date each is dated by, and which month is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. "America/New_York"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. "-05:00").
+         * Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. The clock the month is read on: it decides which events fall inside the calendar month, the date each is dated by, and which month is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. "America/New_York"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. "-05:00").
          */
         timezone?: string;
     };
@@ -17201,7 +17201,7 @@ export type GetAstrologyHoroscopeBySignYearlyData = {
          */
         year?: number;
         /**
-         * Selects which year counts as current when year is omitted. Defaults to UTC, so the forecast rolls over at 00:00 UTC on January 1. Pass the timezone of the end user to roll over on their local clock instead. Ignored when year is set. Accepts an IANA name (e.g. "America/New_York"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. "-05:00").
+         * Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. Selects which year counts as current when year is omitted. Defaults to UTC, so the forecast rolls over at 00:00 UTC on January 1. Ignored when year is set. Accepts an IANA name (e.g. "America/New_York"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. "-05:00").
          */
         timezone?: string;
     };
@@ -41393,7 +41393,7 @@ export type GetChineseAstrologyZodiacByIdDailyData = {
          */
         date?: string;
         /**
-         * Selects which day counts as current when date is omitted. Defaults to UTC, so the reading rolls over at 00:00 UTC each day. Pass the timezone of the end user to roll over on their local clock instead. Ignored when date is set. Accepts an IANA name (e.g. "America/New_York"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. "-05:00").
+         * Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. Selects which day counts as current when date is omitted. Defaults to UTC, so the reading rolls over at 00:00 UTC each day. Ignored when date is set. Accepts an IANA name (e.g. "America/New_York"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. "-05:00").
          */
         timezone?: string;
     };
@@ -62564,7 +62564,7 @@ export type GetKabbalahDailyData = {
          */
         date?: string;
         /**
-         * IANA name or decimal offset, used only to decide which calendar date it is where the caller is when date is omitted. It does not move the count, which is a calendar count rather than a clock one.
+         * Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. IANA name or decimal offset, used only to decide which calendar date it is where the caller is when date is omitted. It does not move the count, which is a calendar count rather than a clock one.
          */
         timezone?: string;
         /**
@@ -67344,7 +67344,7 @@ export type GetAyurvedaDailyData = {
          */
         longitude: number;
         /**
-         * Selects which day counts as current when date is omitted, and which local day sunrise is computed for. Defaults to UTC, so the reading rolls over at 00:00 UTC. Accepts an IANA name (e.g. "Europe/London"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. "-05:00").
+         * Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. Selects which day counts as current when date is omitted, and which local day sunrise is computed for. Defaults to UTC, so the reading rolls over at 00:00 UTC. Accepts an IANA name (e.g. "Europe/London"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. "-05:00").
          */
         timezone?: string;
     };
