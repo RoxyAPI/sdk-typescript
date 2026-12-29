@@ -9294,7 +9294,7 @@ export type BaziReportRequest = {
      */
     hourClock?: 'clock' | 'local-mean' | 'solar';
     /**
-     * Subject sex, used only to pick the luck-pillar direction: a male born in a yang-stem year and a female born in a yin-stem year run forward through the sexagenary cycle, and the other two combinations run backward. It affects nothing else in the response.
+     * Subject sex, used only to pick the luck-pillar direction. A male born in a yang-stem year and a female born in a yin-stem year run forward through the sexagenary cycle, and the other two combinations run backward. It affects nothing else in the response.
      */
     gender: 'male' | 'female';
     /**
@@ -9372,7 +9372,7 @@ export type BaziReportRequest = {
 
 export type NumerologyReportRequest = {
     /**
-     * Full birth name as it appears on the birth certificate. Used for every letter-based number in the chart: Expression, Soul Urge, Personality, Karmic Lessons, Hidden Passion, Subconscious Self and the special letters. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+     * Full birth name as it appears on the birth certificate. Used for every letter-based number in the chart: Expression, Soul Urge, Personality, Karmic Lessons, Hidden Passion, Subconscious Self and the special letters. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
      */
     fullName: string;
     /**
@@ -38224,7 +38224,7 @@ export type PostChineseAstrologyBaziLuckPillarsData = {
          */
         hourClock?: 'clock' | 'local-mean' | 'solar';
         /**
-         * Subject sex, used only to pick the luck-pillar direction: a male born in a yang-stem year and a female born in a yin-stem year run forward through the sexagenary cycle, and the other two combinations run backward. It affects nothing else in the response.
+         * Subject sex, used only to pick the luck-pillar direction. A male born in a yang-stem year and a female born in a yin-stem year run forward through the sexagenary cycle, and the other two combinations run backward. It affects nothing else in the response.
          */
         gender: 'male' | 'female';
         /**
@@ -50774,11 +50774,11 @@ export type PostVastuEntranceData = {
             y: number;
         };
         /**
-         * Where the main door sits along the facing side, as a fraction from 0 to 1 measured from the corner the chapter starts that side at: the north-east for an east facing, the south-east for a south facing, the south-west for a west facing and the north-west for a north facing. The side carries 8 padas, so to aim at pada n of 8 send its midpoint, (n - 0.5) / 8: 0.0625 for the first pada, 0.4375 for the fourth, 0.9375 for the eighth. The response names the pada the fraction resolved to in ordinalOnSide. Requires a cardinal facing, since an intercardinal facing names no single side. Send this or door, never both.
+         * Where the main door sits along the facing side, as a fraction from 0 to 1 running clockwise round the plot, so from the north-east corner on an east facing. The side starts at the south-east for a south facing, the south-west for a west facing and the north-west for a north facing, the corners the chapter starts each side at. The side carries 8 padas, so to aim at pada n of 8 send its midpoint, (n - 0.5) / 8: 0.0625 for the first pada, 0.4375 for the fourth, 0.9375 for the eighth. The response names the pada the fraction resolved to in ordinalOnSide. Requires a cardinal facing, since an intercardinal facing names no single side. Send this or door, never both.
          */
         doorPosition?: number;
         /**
-         * Which division of the ground to read: 81-pada is the Paramasayika of Brihat Samhita 53.42, the grid the chapter numbers and names every devata on, and 64-pada is the Manduka of 53.55, for which the chapter gives structure only and no devata names. Defaults to 81-pada.
+         * Which division of the ground to read. 81-pada is the Paramasayika of Brihat Samhita 53.42, the grid the chapter numbers and names every devata on, and 64-pada is the Manduka of 53.55, for which the chapter gives structure only and no devata names. Defaults to 81-pada.
          */
         grid?: '81-pada' | '64-pada';
     };
@@ -51071,7 +51071,7 @@ export type PostVastuMandalaData = {
             unit?: 'feet' | 'metres';
         };
         /**
-         * Which division of the ground to read: 81-pada is the Paramasayika of Brihat Samhita 53.42, the grid the chapter numbers and names every devata on, and 64-pada is the Manduka of 53.55, for which the chapter gives structure only and no devata names. Defaults to 81-pada.
+         * Which division of the ground to read. 81-pada is the Paramasayika of Brihat Samhita 53.42, the grid the chapter numbers and names every devata on, and 64-pada is the Manduka of 53.55, for which the chapter gives structure only and no devata names. Defaults to 81-pada.
          */
         grid?: '81-pada' | '64-pada';
     };
@@ -54392,7 +54392,7 @@ export type PostNumerologyLifePathResponse = PostNumerologyLifePathResponses[key
 export type PostNumerologyExpressionData = {
     body?: {
         /**
-         * Full birth name (first, middle, last). A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+         * Full birth name (first, middle, last). Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
          */
         fullName: string;
     };
@@ -54614,7 +54614,7 @@ export type PostNumerologyExpressionResponse = PostNumerologyExpressionResponses
 export type PostNumerologyBridgeData = {
     body?: {
         /**
-         * Full birth name as it appears on the birth certificate, first, middle and last names separated by spaces. Used to calculate the Expression, Soul Urge and Personality numbers. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+         * Full birth name as it appears on the birth certificate, first, middle and last names separated by spaces. Used to calculate the Expression, Soul Urge and Personality numbers. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
          */
         fullName: string;
         /**
@@ -54909,7 +54909,7 @@ export type PostNumerologyBridgeResponse = PostNumerologyBridgeResponses[keyof P
 export type PostNumerologySoulUrgeData = {
     body?: {
         /**
-         * Full birth name. Its vowels A, E, I, O and U give the Soul Urge, so a name with none is refused. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+         * Full birth name. Its vowels A, E, I, O and U give the Soul Urge, so a name with none is refused. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
          */
         fullName: string;
     };
@@ -55131,7 +55131,7 @@ export type PostNumerologySoulUrgeResponse = PostNumerologySoulUrgeResponses[key
 export type PostNumerologyPersonalityData = {
     body?: {
         /**
-         * Full birth name. Its consonants give the Personality number, so a name with none is refused. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+         * Full birth name. Its consonants give the Personality number, so a name with none is refused. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
          */
         fullName: string;
     };
@@ -55583,7 +55583,7 @@ export type PostNumerologyMaturityData = {
          */
         expression?: number;
         /**
-         * Full birth name to calculate the Expression number automatically. Use instead of passing expression directly. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+         * Full birth name to calculate the Expression number automatically. Use instead of passing expression directly. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
          */
         fullName?: string;
         /**
@@ -55817,7 +55817,7 @@ export type PostNumerologyMaturityResponse = PostNumerologyMaturityResponses[key
 export type PostNumerologyKarmicLessonsData = {
     body?: {
         /**
-         * Full birth name to analyze for missing numbers. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+         * Full birth name to analyze for missing numbers. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
          */
         fullName: string;
     };
@@ -56008,7 +56008,7 @@ export type PostNumerologyKarmicDebtData = {
          */
         day?: number;
         /**
-         * Full birth name (checks Expression, Soul Urge, Personality). A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+         * Full birth name (checks Expression, Soul Urge, Personality). Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
          */
         fullName?: string;
     };
@@ -57035,7 +57035,7 @@ export type PostNumerologyCompatibilityResponse = PostNumerologyCompatibilityRes
 export type PostNumerologyChartData = {
     body?: {
         /**
-         * Full birth name as it appears on the birth certificate. Used for every letter-based number in the chart: Expression, Soul Urge, Personality, Karmic Lessons, Hidden Passion, Subconscious Self and the special letters. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+         * Full birth name as it appears on the birth certificate. Used for every letter-based number in the chart: Expression, Soul Urge, Personality, Karmic Lessons, Hidden Passion, Subconscious Self and the special letters. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
          */
         fullName: string;
         /**
@@ -58221,7 +58221,7 @@ export type GetNumerologyMeaningsByNumberResponse = GetNumerologyMeaningsByNumbe
 export type PostNumerologyDailyData = {
     body?: {
         /**
-         * Optional seed for reproducible readings. Same seed + same date = same number every time. Pass any unique identifier (userId, email hash, session token) to give each user their own number for the day. Without a seed every caller receives the same shared number of the day.
+         * Pass a per-user id (userId, email hash, session token) so each user gets their own number of the day; without one every caller shares the same number. Same seed + same date = same number every time.
          */
         seed?: string;
         /**
@@ -58430,7 +58430,7 @@ export type PostNumerologyDailyResponse = PostNumerologyDailyResponses[keyof Pos
 export type PostNumerologyChaldeanData = {
     body?: {
         /**
-         * The name to analyze. Chaldean tradition uses the name a person is most known by, not necessarily the full legal birth name. It needs at least one vowel (A, E, I, O, U) and one consonant, since the Soul Urge is read from the vowels and the Personality from the consonants; Y counts as a consonant. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+         * The name to analyze. Chaldean tradition uses the name a person is most known by, not necessarily the full legal birth name. It needs at least one vowel (A, E, I, O, U) and one consonant, since the Soul Urge is read from the vowels and the Personality from the consonants; Y counts as a consonant. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
          */
         name: string;
     };
@@ -58932,7 +58932,7 @@ export type GetNumerologyCompoundNumberByNumberResponse = GetNumerologyCompoundN
 export type PostNumerologyDualData = {
     body?: {
         /**
-         * The name to analyze in both systems. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+         * The name to analyze in both systems. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
          */
         name: string;
     };
@@ -59172,7 +59172,7 @@ export type PostNumerologyDualResponse = PostNumerologyDualResponses[keyof PostN
 export type PostNumerologyBusinessNameData = {
     body?: {
         /**
-         * The business or brand name to evaluate. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+         * The business or brand name to evaluate. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
          */
         name: string;
     };
@@ -63310,7 +63310,7 @@ export type PostTarotDrawResponse = PostTarotDrawResponses[keyof PostTarotDrawRe
 export type PostTarotDailyData = {
     body?: {
         /**
-         * Optional seed for reproducible readings. Same seed + same date = same card every time. Pass any unique identifier (userId, email hash, session token) to give each user their own card for the day. Without a seed every caller receives the same shared card of the day.
+         * Pass a per-user id (userId, email hash, session token) so each user gets their own card of the day; without one every caller shares the same card. Same seed + same date = same card every time.
          */
         seed?: string;
         /**
@@ -63482,7 +63482,7 @@ export type PostTarotYesNoData = {
          */
         question?: string;
         /**
-         * Optional seed for reproducible results. The same seed always draws the same card, whatever the question, so build it from your user and the question (for example `user-42:` plus a hash of the question) to give each question one answer. Useful for testing, sharing readings, or ensuring consistency. Omit for random draws each time.
+         * Optional seed. One seed draws the same card whatever the question, so build it from the user and the question (`user-42:` plus a hash of the question) to give each question one answer. Omit for a random draw.
          */
         seed?: string;
     };
@@ -65796,7 +65796,7 @@ export type PostBiorhythmPhasesResponse = PostBiorhythmPhasesResponses[keyof Pos
 export type PostBiorhythmDailyData = {
     body?: {
         /**
-         * Optional seed for reproducible readings. Same seed + same date = same reading every time. Pass any unique identifier (userId, email hash, session token) to give each user their own reading for the day. Without a seed every caller receives the same shared reading of the day.
+         * Pass a per-user id (userId, email hash, session token) so each user gets their own reading of the day; without one every caller shares the same reading. Same seed + same date = same reading every time.
          */
         seed?: string;
         /**
@@ -69007,7 +69007,7 @@ export type GetAyurvedaQualitiesResponse = GetAyurvedaQualitiesResponses[keyof G
 export type PostIchingDailyData = {
     body?: {
         /**
-         * Optional seed for reproducible readings. Same seed + same date = same hexagram every time. Pass any unique identifier (userId, email hash, session token) to give each user their own hexagram for the day. Without a seed every caller receives the same shared hexagram of the day.
+         * Pass a per-user id (userId, email hash, session token) so each user gets their own hexagram of the day; without one every caller shares the same hexagram. Same seed + same date = same hexagram every time.
          */
         seed?: string;
         /**
@@ -69237,7 +69237,7 @@ export type PostIchingDailyResponse = PostIchingDailyResponses[keyof PostIchingD
 export type PostIchingDailyCastData = {
     body?: {
         /**
-         * Optional seed for reproducible readings. Same seed + same date = same hexagram every time. Pass any unique identifier (userId, email hash, session token) to give each user their own hexagram for the day. Without a seed every caller receives the same shared hexagram of the day.
+         * Pass a per-user id (userId, email hash, session token) so each user gets their own hexagram of the day; without one every caller shares the same hexagram. Same seed + same date = same hexagram every time.
          */
         seed?: string;
         /**
@@ -71477,7 +71477,7 @@ export type GetCrystalsSearchData = {
          */
         lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru' | 'zh-Hans' | 'zh-Hant';
         /**
-         * Search query (2-50 characters). Matches words and word beginnings in crystal names, keywords, descriptions, and meaning fields, case and accent insensitive, with typos forgiven. Name matches rank first.
+         * Search query (2-50 characters). Matches words and word beginnings, in English or in the request `lang`, in crystal names, keywords, descriptions, and meaning fields, case and accent insensitive, with typos forgiven. Name matches rank first.
          */
         q: string;
         /**
@@ -71875,7 +71875,7 @@ export type GetCrystalsPairingsByIdResponse = GetCrystalsPairingsByIdResponses[k
 export type PostCrystalsDailyData = {
     body?: {
         /**
-         * Optional seed for reproducible readings. Same seed + same date = same crystal every time. Pass any unique identifier (userId, email hash, session token) to give each user their own crystal for the day. Without a seed every caller receives the same shared crystal of the day.
+         * Pass a per-user id (userId, email hash, session token) so each user gets their own crystal of the day; without one every caller shares the same crystal. Same seed + same date = same crystal every time.
          */
         seed?: string;
         /**
@@ -73638,7 +73638,7 @@ export type GetDreamsSymbolsByIdResponse = GetDreamsSymbolsByIdResponses[keyof G
 export type PostDreamsDailyData = {
     body?: {
         /**
-         * Optional seed for reproducible readings. Same seed + same date = same symbol every time. Pass any unique identifier (userId, email hash, session token) to give each user their own symbol for the day. Without a seed every caller receives the same shared symbol of the day.
+         * Pass a per-user id (userId, email hash, session token) so each user gets their own symbol of the day; without one every caller shares the same symbol. Same seed + same date = same symbol every time.
          */
         seed?: string;
         /**
@@ -74553,7 +74553,7 @@ export type GetAngelNumbersLookupResponse = GetAngelNumbersLookupResponses[keyof
 export type PostAngelNumbersDailyData = {
     body?: {
         /**
-         * Optional seed for reproducible readings. Same seed + same date = same angel number every time. Pass any unique identifier (userId, email hash, session token) to give each user their own angel number for the day. Without a seed every caller receives the same shared angel number of the day.
+         * Pass a per-user id (userId, email hash, session token) so each user gets their own angel number of the day; without one every caller shares the same angel number. Same seed + same date = same angel number every time.
          */
         seed?: string;
         /**
