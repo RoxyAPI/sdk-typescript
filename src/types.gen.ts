@@ -6,7 +6,7 @@ export type ClientOptions = {
 
 export type NatalChartResponse = {
     /**
-     * Whole-chart natal interpretation. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish); absent otherwise.
+     * Whole-chart natal interpretation. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional)); absent otherwise.
      */
     interpretation?: {
         /**
@@ -309,7 +309,7 @@ export type NatalChartResponse = {
          */
         longitude: number;
         /**
-         * Interpretation of the rising sign: how you meet the world and how others first meet you. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish); absent otherwise.
+         * Interpretation of the rising sign: how you meet the world and how others first meet you. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional)); absent otherwise.
          */
         interpretation?: {
             /**
@@ -343,7 +343,7 @@ export type NatalChartResponse = {
          */
         longitude: number;
         /**
-         * Interpretation of the Midheaven sign: your public direction and the work you want to be known for. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish); absent otherwise.
+         * Interpretation of the Midheaven sign: your public direction and the work you want to be known for. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional)); absent otherwise.
          */
         interpretation?: {
             /**
@@ -3276,7 +3276,7 @@ export type BirthChartResponse = {
          */
         name: string;
         /**
-         * Reading of the bhava (house), written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish: where its lord sits, each graha it holds, and, for a bhava no graha occupies, the drishti Jupiter or Saturn casts on it.
+         * Reading of the bhava (house), written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional): where its lord sits, each graha it holds, and, for a bhava no graha occupies, the drishti Jupiter or Saturn casts on it.
          */
         description: string;
         /**
@@ -3323,7 +3323,7 @@ export type BirthChartResponse = {
         winner: string;
     }>;
     /**
-     * Rashi and nakshatra readings for every graha and the Lagna, keyed by planet name, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+     * Rashi and nakshatra readings for every graha and the Lagna, keyed by planet name, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
      */
     interpretations: {
         [key: string]: {
@@ -3338,7 +3338,7 @@ export type BirthChartResponse = {
         };
     };
     /**
-     * Whole-chart Vedic birth chart reading written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, the kundli at a glance.
+     * Whole-chart Vedic birth chart reading written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional), the kundli at a glance.
      */
     interpretation: {
         /**
@@ -30756,7 +30756,7 @@ export type GetVedicAstrologyRashisError = GetVedicAstrologyRashisErrors[keyof G
 
 export type GetVedicAstrologyRashisResponses = {
     /**
-     * Array of all 12 Vedic rashis (Mesha through Meen) with Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations.
+     * Array of all 12 Vedic rashis (Mesha through Meena) with Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations.
      */
     200: RashiListResponse;
 };
@@ -34523,7 +34523,7 @@ export type PostHumanDesignBodygraphResponses = {
      */
     200: {
         /**
-         * A reading of the whole bodygraph that connects type, authority, profile, definition and incarnation cross, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+         * A reading of the whole bodygraph that connects type, authority, profile, definition and incarnation cross, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
          */
         interpretation: {
             /**
@@ -35029,7 +35029,7 @@ export type PostHumanDesignConnectionResponses = {
      */
     200: {
         /**
-         * A reading of the whole connection chart that connects the composite definition, the channel dynamics and the centers between two people, written for this pair in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+         * A reading of the whole connection chart that connects the composite definition, the channel dynamics and the centers between two people, written for this pair in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
          */
         interpretation: {
             /**
@@ -35333,7 +35333,7 @@ export type PostHumanDesignPentaResponses = {
      */
     200: {
         /**
-         * A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+         * A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
          */
         interpretation: {
             /**
@@ -35629,7 +35629,7 @@ export type PostHumanDesignTransitResponses = {
      */
     200: {
         /**
-         * A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+         * A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
          */
         interpretation: {
             /**
@@ -37486,7 +37486,7 @@ export type PostHumanDesignVariablesResponses = {
      */
     200: {
         /**
-         * A reading of the whole Variables configuration that connects the four arrows, their Colors and their directions, written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+         * A reading of the whole Variables configuration that connects the four arrows, their Colors and their directions, written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
          */
         interpretation: {
             /**
@@ -54779,7 +54779,7 @@ export type PostNumerologyBridgeResponses = {
             bridge: number;
             from: {
                 /**
-                 * Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared.
+                 * Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object.
                  */
                 name: string;
                 /**
@@ -54789,7 +54789,7 @@ export type PostNumerologyBridgeResponses = {
             };
             to: {
                 /**
-                 * Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared.
+                 * Name of the second core number in this bridge pair, in the request language.
                  */
                 name: string;
                 /**
@@ -54812,7 +54812,7 @@ export type PostNumerologyBridgeResponses = {
             bridge: number;
             from: {
                 /**
-                 * Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared.
+                 * Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object.
                  */
                 name: string;
                 /**
@@ -54822,7 +54822,7 @@ export type PostNumerologyBridgeResponses = {
             };
             to: {
                 /**
-                 * Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared.
+                 * Name of the second core number in this bridge pair, in the request language.
                  */
                 name: string;
                 /**
@@ -54845,7 +54845,7 @@ export type PostNumerologyBridgeResponses = {
             bridge: number;
             from: {
                 /**
-                 * Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared.
+                 * Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object.
                  */
                 name: string;
                 /**
@@ -54855,7 +54855,7 @@ export type PostNumerologyBridgeResponses = {
             };
             to: {
                 /**
-                 * Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared.
+                 * Name of the second core number in this bridge pair, in the request language.
                  */
                 name: string;
                 /**
@@ -54878,7 +54878,7 @@ export type PostNumerologyBridgeResponses = {
             bridge: number;
             from: {
                 /**
-                 * Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared.
+                 * Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object.
                  */
                 name: string;
                 /**
@@ -54888,7 +54888,7 @@ export type PostNumerologyBridgeResponses = {
             };
             to: {
                 /**
-                 * Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared.
+                 * Name of the second core number in this bridge pair, in the request language.
                  */
                 name: string;
                 /**
@@ -75560,9 +75560,9 @@ export type PostReportsNatalData = {
     path?: never;
     query?: {
         /**
-         * Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
+         * Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.
          */
-        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru';
+        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru' | 'zh-Hans' | 'zh-Hant';
     };
     url: '/reports/natal';
 };
@@ -75742,9 +75742,9 @@ export type PostReportsSynastryData = {
     path?: never;
     query?: {
         /**
-         * Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
+         * Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.
          */
-        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru';
+        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru' | 'zh-Hans' | 'zh-Hant';
     };
     url: '/reports/synastry';
 };
@@ -75924,9 +75924,9 @@ export type PostReportsKundliData = {
     path?: never;
     query?: {
         /**
-         * Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
+         * Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.
          */
-        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru';
+        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru' | 'zh-Hans' | 'zh-Hant';
     };
     url: '/reports/kundli';
 };
@@ -76106,9 +76106,9 @@ export type PostReportsMatchmakingData = {
     path?: never;
     query?: {
         /**
-         * Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
+         * Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.
          */
-        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru';
+        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru' | 'zh-Hans' | 'zh-Hant';
     };
     url: '/reports/matchmaking';
 };
@@ -76288,9 +76288,9 @@ export type PostReportsYearlyForecastData = {
     path?: never;
     query?: {
         /**
-         * Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
+         * Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.
          */
-        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru';
+        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru' | 'zh-Hans' | 'zh-Hant';
     };
     url: '/reports/yearly-forecast';
 };
@@ -76470,9 +76470,9 @@ export type PostReportsHumanDesignData = {
     path?: never;
     query?: {
         /**
-         * Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
+         * Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.
          */
-        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru';
+        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru' | 'zh-Hans' | 'zh-Hant';
     };
     url: '/reports/human-design';
 };
@@ -76652,9 +76652,9 @@ export type PostReportsBaziData = {
     path?: never;
     query?: {
         /**
-         * Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
+         * Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.
          */
-        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru';
+        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru' | 'zh-Hans' | 'zh-Hant';
     };
     url: '/reports/bazi';
 };
@@ -76834,9 +76834,9 @@ export type PostReportsNumerologyData = {
     path?: never;
     query?: {
         /**
-         * Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
+         * Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.
          */
-        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru';
+        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru' | 'zh-Hans' | 'zh-Hant';
     };
     url: '/reports/numerology';
 };
@@ -77016,9 +77016,9 @@ export type PostReportsTarotData = {
     path?: never;
     query?: {
         /**
-         * Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
+         * Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.
          */
-        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru';
+        lang?: 'en' | 'tr' | 'de' | 'es' | 'hi' | 'pt' | 'fr' | 'ru' | 'zh-Hans' | 'zh-Hant';
     };
     url: '/reports/tarot';
 };
